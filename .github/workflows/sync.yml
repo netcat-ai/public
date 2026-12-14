@@ -1,0 +1,29 @@
+name: Sync public gateway config
+on:
+  schedule:
+    # Guangzhou exports at 10:00 UTC+8. Allow for the static file cache.
+    - cron: '10 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify snapshot and publish changes
+        run: |
+          set -eu
+          curl --fail --silent --show-error --max-time 45 --retry 2 \
+            https://tiny.yun/static/agentgateway.json -o "$RUNNER_TEMP/snapshot.json"
+          python3 scripts/export-public-gateway-config.py --snapshot "$RUNNER_TEMP/snapshot.json" --out agentgateway
+          git add -- agentgateway/models.json agentgateway/providers.json agentgateway/model-catalog.json
+          if git diff --cached --quiet; then
+            echo "No public configuration changes."
+            exit 0
+          fi
+          git -c user.name=netcat-public-export -c user.email=bot@tiny.yun commit -m "Sync public gateway models, providers and reference prices"
+          git push origin HEAD:main

@@ -1,24 +1,23 @@
-# AgentGateway 配置导出
+# Agent Gateway 配置快照
 
-这些 JSON 由 `scripts/export-public-gateway-config.py` 从生产网关导出，时间以仓库里对应提交的时间为准。
-
-| 文件 | 内容 |
+| 文件 | 公开范围 |
 | --- | --- |
-| `providers.json` | 上游 provider：协议类型与格式、baseUrl；凭据只以 `$VAR` 形式出现 |
-| `models.json` | 对外暴露的模型名，以及每个模型指向的 provider |
-| `virtual-models.json` | 虚拟模型与故障转移目标 |
-| `model-catalog.json` | 计费使用的参考价格表 |
+| [models.json](models.json) | 对外模型名或通配规则，以及对应的服务商引用 |
+| [providers.json](providers.json) | 被公开模型引用的服务商、协议和已核准的上游地址。其余地址显示为 `<redacted>` |
+| [model-catalog.json](model-catalog.json) | 参考价格表中的基础和自定义费率、阶梯条件。价格表条目不表示该模型已开放 |
 
-导出方式（在部署 AgentGateway 的那台机器上执行）：
+[导出脚本](../scripts/export-public-gateway-config.py)只从允许的字段生成新对象。内部模型、认证信息、请求头、日志、流量路由和网关策略均不在公开范围内。公开仓库不连接生产管理接口。
+
+## 复核快照
+
+在仓库根目录执行以下命令即可比较当前[公开快照](https://tiny.yun/static/agentgateway.json)与仓库内容。
 
 ```sh
-python3 scripts/export-public-gateway-config.py --out /tmp/public-export
+curl -fsS https://tiny.yun/static/agentgateway.json -o snapshot.json
+python3 scripts/export-public-gateway-config.py --snapshot snapshot.json --out check
+for file in models.json providers.json model-catalog.json; do
+  diff -u "agentgateway/$file" "check/$file"
+done
 ```
 
-脚本只读，不会修改生产配置。它在下列情况下拒绝导出：
-
-- 出现白名单之外的资源类型：存放用户密钥的 `llm.apiKey`、含 CORS 允许列表的 `llm.policy` 永远不导出
-- 任何 key / token / secret 字段不是 `$VAR` 引用
-- 任何字段里出现形如 `sk-…`、`nc_ai_…`、`hskey-…` 的原始密钥
-
-内网地址不会出现在这些文件里：导出时 Tailnet 域名被替换为 `<internal-host>`，私网与 CGNAT IP 被替换为 `<internal-ip>`；替换后如果仍能匹配到内网地址，脚本会拒绝写出文件。回环地址 `127.0.0.1` 保留，因为它只描述网关到本机 CLIProxyAPI 的这一跳。
+每天北京时间 10:00 生成快照，10:10 计划启动校验和提交。两个步骤之间可能有短暂差异。可查看[任务记录](https://github.com/netcat-ai/public/actions/workflows/sync.yml)。
