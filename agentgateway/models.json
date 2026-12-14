@@ -1,27 +1,29 @@
 {
   "resources": [
     {
-      "kind": "llm.model",
       "id": "2fad5432-ed1e-4139-875c-5329a3519451",
+      "kind": "llm.model",
       "value": {
-        "id": "2fad5432-ed1e-4139-875c-5329a3519451",
         "name": "deepseek-flash",
-        "health": {
-          "eviction": {
-            "duration": "60s",
-            "consecutiveFailures": 1
-          }
-        },
         "provider": {
           "reference": "deepseek"
         }
       }
     },
     {
+      "id": "aiwang/claude-fable-5-1",
       "kind": "llm.model",
-      "id": "b08d85b2-f083-41e8-94c9-ab3c0c184df5",
       "value": {
-        "id": "b08d85b2-f083-41e8-94c9-ab3c0c184df5",
+        "name": "aiwang/claude-fable-5-1",
+        "provider": {
+          "reference": "aiwang-claude"
+        }
+      }
+    },
+    {
+      "id": "b08d85b2-f083-41e8-94c9-ab3c0c184df5",
+      "kind": "llm.model",
+      "value": {
         "name": "deepseek-v4.1-flash",
         "provider": {
           "reference": "deepseek"
@@ -29,56 +31,38 @@
       }
     },
     {
-      "kind": "llm.model",
       "id": "c3314121-1894-4bea-9f01-d37720ebe1e7",
+      "kind": "llm.model",
       "value": {
-        "id": "c3314121-1894-4bea-9f01-d37720ebe1e7",
         "name": "go/grok-4.6",
         "provider": {
           "reference": "opencode-responses"
-        },
-        "transformation": {
-          "model": "llmRequest.model.stripPrefix(\"go/\")"
         }
       }
     },
     {
-      "kind": "llm.model",
       "id": "ce6de11c-5923-4c85-b80a-92aa31c37960",
+      "kind": "llm.model",
       "value": {
-        "id": "ce6de11c-5923-4c85-b80a-92aa31c37960",
         "name": "go/*",
         "provider": {
           "reference": "opencode"
-        },
-        "transformation": {
-          "model": "llmRequest.model.stripPrefix(\"go/\")"
         }
       }
     },
     {
+      "id": "claude-opus-5-5",
       "kind": "llm.model",
-      "id": "claude-opus-4-6-thinking",
       "value": {
-        "name": "claude-opus-4-6-thinking",
+        "name": "claude-opus-5-5",
         "provider": {
-          "reference": "claude-cpa"
+          "reference": "aiwang-claude-dual"
         }
       }
     },
     {
-      "kind": "llm.model",
-      "id": "claude-sonnet-4-6",
-      "value": {
-        "name": "claude-sonnet-4-6",
-        "provider": {
-          "reference": "claude-cpa"
-        }
-      }
-    },
-    {
-      "kind": "llm.model",
       "id": "codex-auto-review",
+      "kind": "llm.model",
       "value": {
         "name": "codex-auto-review",
         "provider": {
@@ -87,8 +71,8 @@
       }
     },
     {
-      "kind": "llm.model",
       "id": "deepseek-v4-pro",
+      "kind": "llm.model",
       "value": {
         "name": "deepseek-v4-pro",
         "provider": {
@@ -97,105 +81,48 @@
       }
     },
     {
-      "kind": "llm.model",
       "id": "feb43405-a2b2-48e0-9553-739b17e293ef",
+      "kind": "llm.model",
       "value": {
-        "id": "feb43405-a2b2-48e0-9553-739b17e293ef",
         "name": "gpt-6-astra",
-        "health": {
-          "eviction": {
-            "duration": "60s",
-            "consecutiveFailures": 1
-          }
-        },
         "provider": {
           "reference": "openai-cpa"
         }
       }
     },
     {
-      "kind": "llm.model",
-      "id": "gemini-3.1-flash-image",
-      "value": {
-        "name": "gemini-3.1-flash-image",
-        "provider": {
-          "reference": "gcp.gemini"
-        }
-      }
-    },
-    {
-      "kind": "llm.model",
-      "id": "gemini-3.1-flash-lite",
-      "value": {
-        "name": "gemini-3.1-flash-lite",
-        "provider": {
-          "reference": "gcp.gemini"
-        }
-      }
-    },
-    {
-      "kind": "llm.model",
-      "id": "gemini-3.5-flash-lite",
-      "value": {
-        "name": "gemini-3.5-flash-lite",
-        "provider": {
-          "reference": "gcp.gemini"
-        }
-      }
-    },
-    {
-      "kind": "llm.model",
-      "id": "gemini-3.6-flash-high",
-      "value": {
-        "name": "gemini-3.6-flash-high",
-        "provider": {
-          "reference": "gcp.gemini"
-        }
-      }
-    },
-    {
-      "kind": "llm.model",
-      "id": "gemini-3.7-flash-high",
-      "value": {
-        "name": "gemini-3.7-flash-high",
-        "provider": {
-          "reference": "gcp.gemini"
-        }
-      }
-    },
-    {
-      "kind": "llm.model",
-      "id": "gemini-3.8-flash-high",
-      "value": {
-        "name": "gemini-3.8-flash-high",
-        "provider": {
-          "reference": "gcp.gemini"
-        }
-      }
-    },
-    {
-      "kind": "llm.model",
-      "id": "gemini-3-flash",
-      "value": {
-        "name": "gemini-3-flash",
-        "provider": {
-          "reference": "gcp.gemini"
-        }
-      }
-    },
-    {
-      "kind": "llm.model",
       "id": "gemini-4-argon",
+      "kind": "llm.model",
       "value": {
         "name": "gemini-4-argon",
         "provider": {
-          "reference": "gemini-web"
+          "reference": "gcp.gemini"
         }
       }
     },
     {
+      "id": "gemini-4-carbon",
       "kind": "llm.model",
+      "value": {
+        "name": "gemini-4-carbon",
+        "provider": {
+          "reference": "gcp.gemini"
+        }
+      }
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "kind": "llm.model",
+      "value": {
+        "name": "gemini-4-hydrogen",
+        "provider": {
+          "reference": "gcp.gemini"
+        }
+      }
+    },
+    {
       "id": "gpt-5.3-codex-spark",
+      "kind": "llm.model",
       "value": {
         "name": "gpt-5.3-codex-spark",
         "provider": {
@@ -204,8 +131,8 @@
       }
     },
     {
-      "kind": "llm.model",
       "id": "gpt-5.5",
+      "kind": "llm.model",
       "value": {
         "name": "gpt-5.5",
         "provider": {
@@ -214,8 +141,8 @@
       }
     },
     {
-      "kind": "llm.model",
       "id": "gpt-5.6-luna",
+      "kind": "llm.model",
       "value": {
         "name": "gpt-5.6-luna",
         "provider": {
@@ -224,8 +151,8 @@
       }
     },
     {
-      "kind": "llm.model",
       "id": "gpt-5.6-sol",
+      "kind": "llm.model",
       "value": {
         "name": "gpt-5.6-sol",
         "provider": {
@@ -234,8 +161,8 @@
       }
     },
     {
-      "kind": "llm.model",
       "id": "gpt-5.6-terra",
+      "kind": "llm.model",
       "value": {
         "name": "gpt-5.6-terra",
         "provider": {
@@ -244,18 +171,8 @@
       }
     },
     {
-      "kind": "llm.model",
-      "id": "gpt-6.1-sol",
-      "value": {
-        "name": "gpt-6.1-sol",
-        "provider": {
-          "reference": "openai-cpa"
-        }
-      }
-    },
-    {
-      "kind": "llm.model",
       "id": "gpt-6-luna",
+      "kind": "llm.model",
       "value": {
         "name": "gpt-6-luna",
         "provider": {
@@ -264,8 +181,8 @@
       }
     },
     {
-      "kind": "llm.model",
       "id": "gpt-6-sol",
+      "kind": "llm.model",
       "value": {
         "name": "gpt-6-sol",
         "provider": {
@@ -274,8 +191,58 @@
       }
     },
     {
+      "id": "gpt-6.1-sol",
       "kind": "llm.model",
+      "value": {
+        "name": "gpt-6.1-sol",
+        "provider": {
+          "reference": "openai-cpa"
+        }
+      }
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "kind": "llm.model",
+      "value": {
+        "name": "gpt-6.1-terra",
+        "provider": {
+          "reference": "openai-cpa"
+        }
+      }
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "kind": "llm.model",
+      "value": {
+        "name": "gpt-6.2-astra",
+        "provider": {
+          "reference": "openai-cpa"
+        }
+      }
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "kind": "llm.model",
+      "value": {
+        "name": "gpt-6.2-sol",
+        "provider": {
+          "reference": "openai-cpa"
+        }
+      }
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "kind": "llm.model",
+      "value": {
+        "name": "gpt-6.3-astra",
+        "provider": {
+          "reference": "openai-cpa"
+        }
+      }
+    },
+    {
       "id": "gpt-image-1.5",
+      "kind": "llm.model",
       "value": {
         "name": "gpt-image-1.5",
         "provider": {
@@ -284,8 +251,8 @@
       }
     },
     {
-      "kind": "llm.model",
       "id": "gpt-image-2",
+      "kind": "llm.model",
       "value": {
         "name": "gpt-image-2",
         "provider": {
@@ -294,8 +261,8 @@
       }
     },
     {
-      "kind": "llm.model",
       "id": "gpt-image-2.5",
+      "kind": "llm.model",
       "value": {
         "name": "gpt-image-2.5",
         "provider": {
@@ -304,8 +271,8 @@
       }
     },
     {
-      "kind": "llm.model",
       "id": "gpt-image-2.5-flare",
+      "kind": "llm.model",
       "value": {
         "name": "gpt-image-2.5-flare",
         "provider": {
@@ -314,8 +281,8 @@
       }
     },
     {
-      "kind": "llm.model",
       "id": "gpt-image-2.5-sunburst",
+      "kind": "llm.model",
       "value": {
         "name": "gpt-image-2.5-sunburst",
         "provider": {
@@ -324,8 +291,28 @@
       }
     },
     {
+      "id": "gpt-image-2.6-flare",
       "kind": "llm.model",
+      "value": {
+        "name": "gpt-image-2.6-flare",
+        "provider": {
+          "reference": "openai-cpa"
+        }
+      }
+    },
+    {
+      "id": "gpt-image-2.6-sunburst",
+      "kind": "llm.model",
+      "value": {
+        "name": "gpt-image-2.6-sunburst",
+        "provider": {
+          "reference": "openai-cpa"
+        }
+      }
+    },
+    {
       "id": "gpt-oss-120b-medium",
+      "kind": "llm.model",
       "value": {
         "name": "gpt-oss-120b-medium",
         "provider": {
@@ -334,19 +321,18 @@
       }
     },
     {
-      "kind": "llm.model",
       "id": "jev-latest",
+      "kind": "llm.model",
       "value": {
         "name": "jev-latest",
         "provider": {
           "reference": "typesafe"
-        },
-        "passthrough": "detect"
+        }
       }
     },
     {
-      "kind": "llm.model",
       "id": "kimi-k3",
+      "kind": "llm.model",
       "value": {
         "name": "kimi-k3",
         "provider": {
@@ -355,8 +341,8 @@
       }
     },
     {
-      "kind": "llm.model",
       "id": "mimo-v2.5",
+      "kind": "llm.model",
       "value": {
         "name": "mimo-v2.5",
         "provider": {
@@ -365,8 +351,8 @@
       }
     },
     {
-      "kind": "llm.model",
       "id": "mimo-v2.5-pro",
+      "kind": "llm.model",
       "value": {
         "name": "mimo-v2.5-pro",
         "provider": {
@@ -375,28 +361,22 @@
       }
     },
     {
+      "id": "openrouter/*",
       "kind": "llm.model",
-      "id": "ucloud/deepseek-v4.1-flash",
       "value": {
-        "name": "ucloud/deepseek-v4.1-flash",
+        "name": "openrouter/*",
         "provider": {
-          "reference": "ucloud"
-        },
-        "transformation": {
-          "model": "llmRequest.model.stripPrefix(\"ucloud/\")"
+          "reference": "openrouter"
         }
       }
     },
     {
-      "kind": "llm.model",
       "id": "ucloud/deepseek-v4.1-flash-1017",
+      "kind": "llm.model",
       "value": {
         "name": "ucloud/deepseek-v4.1-flash-1017",
         "provider": {
           "reference": "ucloud"
-        },
-        "transformation": {
-          "model": "llmRequest.model.stripPrefix(\"ucloud/\")"
         }
       }
     }

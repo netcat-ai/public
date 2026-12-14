@@ -1,36 +1,54 @@
 {
   "resources": [
     {
+      "id": "aiwang-claude",
       "kind": "llm.provider",
-      "id": "claude-cpa",
       "value": {
-        "name": "claude-cpa",
+        "name": "aiwang-claude",
         "params": {
-          "apiKey": "$CLIPROXYAPI_API_KEY",
-          "baseUrl": "http://127.0.0.1:8317/v1"
+          "baseUrl": "<redacted>"
         },
         "provider": "anthropic"
       }
     },
     {
+      "id": "aiwang-claude-dual",
       "kind": "llm.provider",
+      "value": {
+        "name": "aiwang-claude-dual",
+        "params": {
+          "baseUrl": "<redacted>"
+        },
+        "provider": {
+          "custom": {
+            "formats": [
+              {
+                "type": "messages"
+              },
+              {
+                "type": "responses"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
       "id": "deepseek",
+      "kind": "llm.provider",
       "value": {
         "name": "deepseek",
-        "params": {
-          "apiKey": "$DEEPSEEK_API_KEY"
-        },
+        "params": {},
         "provider": "deepseek"
       }
     },
     {
-      "kind": "llm.provider",
       "id": "gcp.gemini",
+      "kind": "llm.provider",
       "value": {
         "name": "gcp.gemini",
         "params": {
-          "apiKey": "$CLIPROXYAPI_API_KEY",
-          "baseUrl": "http://127.0.0.1:8317"
+          "baseUrl": "<redacted>"
         },
         "provider": {
           "custom": {
@@ -53,57 +71,23 @@
       }
     },
     {
-      "kind": "llm.provider",
-      "id": "gemini-web",
-      "value": {
-        "name": "gemini-web",
-        "params": {
-          "apiKey": "$CLIPROXYAPI_API_KEY",
-          "baseUrl": "http://127.0.0.1:8083/v1"
-        },
-        "provider": "openai"
-      }
-    },
-    {
-      "kind": "llm.provider",
-      "id": "k8ray",
-      "value": {
-        "name": "k8ray",
-        "params": {
-          "apiKey": "$K8RAY_API_KEY",
-          "baseUrl": "https://airgate.k8ray.com/v1"
-        },
-        "provider": "openai"
-      }
-    },
-    {
-      "kind": "llm.provider",
       "id": "openai-cpa",
+      "kind": "llm.provider",
       "value": {
         "name": "openai-cpa",
         "params": {
-          "apiKey": "$CLIPROXYAPI_API_KEY",
-          "baseUrl": "http://127.0.0.1:8317/v1"
+          "baseUrl": "<redacted>"
         },
         "provider": "openai"
       }
     },
     {
-      "kind": "llm.provider",
       "id": "opencode",
+      "kind": "llm.provider",
       "value": {
         "name": "opencode",
         "params": {
-          "apiKey": "$OPENCODE_GO_API_KEY",
           "baseUrl": "https://opencode.ai/zen/go/v1"
-        },
-        "defaults": {
-          "requestHeaders": {
-            "set": {
-              "user-agent": "netcat-gateway/1.0",
-              "x-opencode-session": "netcat-gw-0001"
-            }
-          }
         },
         "provider": {
           "custom": {
@@ -117,21 +101,12 @@
       }
     },
     {
-      "kind": "llm.provider",
       "id": "opencode-responses",
+      "kind": "llm.provider",
       "value": {
         "name": "opencode-responses",
         "params": {
-          "apiKey": "$OPENCODE_GO_API_KEY",
           "baseUrl": "https://opencode.ai/zen/go/v1"
-        },
-        "defaults": {
-          "requestHeaders": {
-            "set": {
-              "user-agent": "netcat-gateway/1.0",
-              "x-opencode-session": "netcat-gw-0001"
-            }
-          }
         },
         "provider": {
           "custom": {
@@ -145,34 +120,42 @@
       }
     },
     {
+      "id": "openrouter",
       "kind": "llm.provider",
+      "value": {
+        "name": "openrouter",
+        "params": {
+          "baseUrl": "https://openrouter.ai/api/v1"
+        },
+        "provider": "openrouter"
+      }
+    },
+    {
       "id": "typesafe",
+      "kind": "llm.provider",
       "value": {
         "name": "typesafe",
         "params": {
-          "apiKey": "$TYPESAFE_API_KEY",
           "baseUrl": "https://api.typesafe.ai/v1"
         },
         "provider": "openai"
       }
     },
     {
-      "kind": "llm.provider",
       "id": "ucloud",
+      "kind": "llm.provider",
       "value": {
         "name": "ucloud",
         "params": {
-          "apiKey": "$UCLOUD_API_KEY",
           "baseUrl": "https://api.modelverse.cn/v1"
         },
         "provider": {
           "custom": {
             "formats": [
               {
-                "type": "completions"
+                "type": "responses"
               }
-            ],
-            "providerOverride": "ucloud"
+            ]
           }
         }
       }
