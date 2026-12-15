@@ -361,16 +361,6 @@
       }
     },
     {
-      "id": "openrouter/*",
-      "kind": "llm.model",
-      "value": {
-        "name": "openrouter/*",
-        "provider": {
-          "reference": "openrouter"
-        }
-      }
-    },
-    {
       "id": "ucloud/deepseek-v4.1-flash-1017",
       "kind": "llm.model",
       "value": {

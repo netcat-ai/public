@@ -5,9 +5,6 @@
       "kind": "llm.provider",
       "value": {
         "name": "aiwang-claude",
-        "params": {
-          "baseUrl": "<redacted>"
-        },
         "provider": "anthropic"
       }
     },
@@ -16,9 +13,6 @@
       "kind": "llm.provider",
       "value": {
         "name": "aiwang-claude-dual",
-        "params": {
-          "baseUrl": "<redacted>"
-        },
         "provider": {
           "custom": {
             "formats": [
@@ -38,7 +32,6 @@
       "kind": "llm.provider",
       "value": {
         "name": "deepseek",
-        "params": {},
         "provider": "deepseek"
       }
     },
@@ -47,9 +40,6 @@
       "kind": "llm.provider",
       "value": {
         "name": "gcp.gemini",
-        "params": {
-          "baseUrl": "<redacted>"
-        },
         "provider": {
           "custom": {
             "formats": [
@@ -75,9 +65,6 @@
       "kind": "llm.provider",
       "value": {
         "name": "openai-cpa",
-        "params": {
-          "baseUrl": "<redacted>"
-        },
         "provider": "openai"
       }
     },
@@ -86,9 +73,6 @@
       "kind": "llm.provider",
       "value": {
         "name": "opencode",
-        "params": {
-          "baseUrl": "https://opencode.ai/zen/go/v1"
-        },
         "provider": {
           "custom": {
             "formats": [
@@ -105,9 +89,6 @@
       "kind": "llm.provider",
       "value": {
         "name": "opencode-responses",
-        "params": {
-          "baseUrl": "https://opencode.ai/zen/go/v1"
-        },
         "provider": {
           "custom": {
             "formats": [
@@ -120,24 +101,10 @@
       }
     },
     {
-      "id": "openrouter",
-      "kind": "llm.provider",
-      "value": {
-        "name": "openrouter",
-        "params": {
-          "baseUrl": "https://openrouter.ai/api/v1"
-        },
-        "provider": "openrouter"
-      }
-    },
-    {
       "id": "typesafe",
       "kind": "llm.provider",
       "value": {
         "name": "typesafe",
-        "params": {
-          "baseUrl": "https://api.typesafe.ai/v1"
-        },
         "provider": "openai"
       }
     },
@@ -146,9 +113,6 @@
       "kind": "llm.provider",
       "value": {
         "name": "ucloud",
-        "params": {
-          "baseUrl": "https://api.modelverse.cn/v1"
-        },
         "provider": {
           "custom": {
             "formats": [
