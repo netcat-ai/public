@@ -6,7 +6,7 @@
 
 ## 这些文件如何更新
 
-每天北京时间 17:15，私云刷新网关官方价格表，成功后生成[公开快照](https://tiny.yun/static/agentgateway.json)。[GitHub Actions](https://github.com/netcat-ai/public/actions/workflows/sync.yml) 计划于 17:30 读取并校验快照，实际运行时间可能延后。如果当天没有刷新成功后的新快照，定时任务跳过提交。只有内容发生变化时才会提交。最近一次检查时间见任务记录，最近一次内容变更见[提交历史](https://github.com/netcat-ai/public/commits/main/agentgateway)。
+[GitHub Actions](https://github.com/netcat-ai/public/actions/workflows/sync.yml) 计划每天北京时间 17:15 通过 Tailscale 触发网关刷新官方价格表，实际执行可能延后。刷新成功后，任务接收并校验本次生成的[公开快照](https://tiny.yun/static/agentgateway.json)。刷新、导出或校验失败时不提交。只有内容发生变化时才会提交。最近一次检查时间见任务记录，最近一次内容变更见[提交历史](https://github.com/netcat-ai/public/commits/main/agentgateway)。
 
 [导出规则](agentgateway/README.md)只允许公开模型绑定、服务商协议和计费参考价。内部模型、用户数据、认证配置、请求头和内部路由均不导出。配置反映快照生成时的情况，无法证明某次请求的实际路径或延迟。
 

@@ -20,4 +20,4 @@ for file in models.json providers.json model-catalog.json; do
 done
 ```
 
-每天北京时间 17:15 刷新价格，成功后生成快照。17:30 计划启动校验和提交，跳过本轮刷新前的旧快照。快照的 `publishedAt` 为发布时的 Unix 秒数，不写入三个配置文件。可查看[任务记录](https://github.com/netcat-ai/public/actions/workflows/sync.yml)。
+每天北京时间 17:15 计划运行同一个工作流。刷新成功后生成快照并校验，内容有变化才提交。快照的 `publishedAt` 为发布时的 Unix 秒数，不写入三个配置文件。可查看[任务记录](https://github.com/netcat-ai/public/actions/workflows/sync.yml)。
