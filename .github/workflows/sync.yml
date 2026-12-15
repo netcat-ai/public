@@ -20,7 +20,7 @@ jobs:
       - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
         with:
           authkey: ${{ secrets.CATALOG_AUTHKEY }}
-          args: --login-server=${{ secrets.CATALOG_CONTROL }} --accept-dns=false --accept-routes=false
+          args: --login-server=${{ secrets.CATALOG_CONTROL }} --accept-dns=false
           hostname: catalog-${{ github.run_id }}-${{ github.run_attempt }}
           use-cache: 'false'
           retry: '2'
@@ -31,6 +31,7 @@ jobs:
           CATALOG_HOST: ${{ secrets.CATALOG_HOST }}
         run: |
           set -euo pipefail
+          sudo tailscale set --accept-routes=false
           exec 3<>"/dev/tcp/$CATALOG_HOST/15443"
           printf 'refresh\n' >&3
           cat <&3 > "$RUNNER_TEMP/snapshot.json"
