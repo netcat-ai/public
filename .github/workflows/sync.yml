@@ -19,8 +19,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
         with:
-          authkey: ${{ secrets.CATALOG_AUTHKEY }}
-          args: --login-server=${{ secrets.CATALOG_CONTROL }} --accept-dns=false
+          # Headscale needs its OAuth client and baseURL together in the authkey input.
+          authkey: ${{ secrets.CATALOG_OAUTH_CLIENT }}
+          args: --login-server=${{ secrets.CATALOG_CONTROL }} --advertise-tags=tag:catalog-sync --accept-dns=false
           hostname: catalog-${{ github.run_id }}-${{ github.run_attempt }}
           use-cache: 'false'
           retry: '2'
