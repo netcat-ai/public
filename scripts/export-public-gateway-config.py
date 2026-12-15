@@ -5,13 +5,12 @@ import json
 import pathlib
 import re
 import sys
+import time
 import urllib.request
 
 FILES = {"llm.model": "models.json", "llm.provider": "providers.json",
          "modelCatalog": "model-catalog.json"}
-# Only reviewed upstream endpoints are public. Never forward arbitrary URLs.
-PUBLIC_URLS = {"https://opencode.ai/zen/go/v1", "https://openrouter.ai/api/v1",
-               "https://api.typesafe.ai/v1", "https://api.modelverse.cn/v1"}
+UCLOUD = "deepseek-v4.1-flash-1017"
 
 
 def label(value):
@@ -28,46 +27,32 @@ def provider(value):
         protocol = {"custom": {"formats": [{"type": label(f["type"])} for f in formats]}}
     else:
         protocol = label(protocol)
-    url = value.get("params", {}).get("baseUrl")
-    return {"name": label(value["name"]), "provider": protocol,
-            "params": {"baseUrl": url if url in PUBLIC_URLS else "<redacted>"} if url else {}}
-
-
-def rates(source):
-    result = {}
-    for name, value in source.items():
-        if name == "cacheWriteDetails":
-            result[name] = rates(value)
-        elif name in {"input", "output", "cacheRead", "cacheWrite", "inputAudio",
-                      "outputAudio", "reasoning", "1h", "12h"}:
-            if not re.fullmatch(r"\d+(?:\.\d+)?", str(value)):
-                raise ValueError("invalid reference rate")
-            result[name] = value
-        else:
-            raise ValueError("unknown rate type")
-    return result
-
-
-def price(model):
-    result = {"rates": rates(model["rates"])}
-    for tier in model.get("tiers", []):
-        entry = {"rates": rates(tier["rates"])}
-        if "contextOver" in tier and type(tier["contextOver"]) is int:
-            entry["contextOver"] = tier["contextOver"]
-        elif "serviceTier" in tier:
-            entry["serviceTier"] = label(tier["serviceTier"])
-        else:
-            raise ValueError("unknown pricing tier")
-        result.setdefault("tiers", []).append(entry)
-    return result
+    return {"name": label(value["name"]), "provider": protocol}
 
 
 def catalog(value):
-    return {section: {"providers": {
-        label(name): {"models": {label(key): price(model)
-                                 for key, model in group["models"].items()}}
-        for name, group in value[section]["providers"].items()}}
-        for section in ("base", "custom")}
+    # Pass through the official rate and tier objects, including new pricing units.
+    base = {}
+    for name, group in value["base"]["providers"].items():
+        models = {label(key): {k: model[k] for k in ("rates", "tiers") if k in model}
+                  for key, model in group["models"].items() if model.get("rates") or model.get("tiers")}
+        if models:
+            base[label(name)] = {"models": models}
+    if not base:
+        raise ValueError("empty base catalog")
+    custom = {}
+    ucloud = value.get("custom", {}).get("providers", {}).get("ucloud", {})
+    rates = ucloud.get("models", {}).get(UCLOUD, {}).get("rates")
+    if rates:
+        custom["ucloud"] = {"models": {UCLOUD: {"rates": rates}}}
+    return {"base": {"providers": base}, "custom": {"providers": custom}}
+
+
+def fetch_resources(gateway):
+    for kind in FILES:
+        url = f"{gateway.rstrip('/')}/api/config/resources/{kind}"
+        with urllib.request.urlopen(url, timeout=30) as response:
+            yield from json.load(response)["resources"]
 
 
 def export(resources):
@@ -93,8 +78,7 @@ def export(resources):
             continue
         data[kind].append({"kind": kind, "id": label(item["id"]), "value": value})
     if (not refs or refs != {p["id"] for p in data["llm.provider"]}
-            or len(data["modelCatalog"]) != 1
-            or not data["modelCatalog"][0]["value"]["base"]["providers"]):
+            or len(data["modelCatalog"]) != 1):
         raise ValueError("incomplete snapshot")
     return {FILES[kind]: {"resources": sorted(rows, key=lambda row: row["id"])}
             for kind, rows in data.items()}
@@ -112,12 +96,13 @@ def main():
         parser.error("choose --out, --stdout or --check-only")
     if args.snapshot:
         snapshot = json.loads(args.snapshot.read_bytes())
+        published = snapshot["publishedAt"]
         files = export(snapshot["resources"])
     else:
-        with urllib.request.urlopen(args.gateway.rstrip("/") + "/api/config/resources", timeout=30) as response:
-            files = export(json.load(response)["resources"])
-    sanitized = {"resources": [row for file in files.values() for row in file["resources"]]}
-    if args.snapshot and snapshot != sanitized:
+        files = export(list(fetch_resources(args.gateway)))
+        published = int(time.time())
+    sanitized = {"publishedAt": published, "resources": [row for file in files.values() for row in file["resources"]]}
+    if args.snapshot and (type(published) is not int or snapshot != sanitized):
         raise ValueError("snapshot does not match public schema")
     if args.stdout:
         json.dump(sanitized, sys.stdout, ensure_ascii=False, sort_keys=True)

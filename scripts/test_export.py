@@ -1,8 +1,11 @@
+import io
 import runpy
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-export = runpy.run_path(str(Path(__file__).with_name("export-public-gateway-config.py")))["export"]
+module = runpy.run_path(str(Path(__file__).with_name("export-public-gateway-config.py")))
+export = module["export"]
 
 
 def resource(kind, name, **value):
@@ -38,3 +41,30 @@ class PublicExport(unittest.TestCase):
         self.rows[0]["value"]["name"] = "https://private.invalid"
         with self.assertRaises(ValueError):
             export(self.rows)
+
+    def test_scoped_reads(self):
+        with patch("urllib.request.urlopen", side_effect=lambda *a, **kw: io.BytesIO(b'{"resources":[]}')) as get:
+            list(module["fetch_resources"]("http://localhost:15000/"))
+        self.assertEqual([c.args[0] for c in get.call_args_list],
+                         ["http://localhost:15000/api/config/resources/" + kind
+                          for kind in ("llm.model", "llm.provider", "modelCatalog")])
+
+    def test_catalog_prices_and_custom_scope(self):
+        catalog = self.rows[2]["value"]
+        models = catalog["base"]["providers"]["demo"]["models"]
+        models["unpriced"] = {"name": "unpriced"}
+        models["audio"] = {"rates": {"perAudioMinute": "0.04", "newUnit": "1.0"}}
+        models["tiered"] = {"tiers": [{"contextOver": 128, "serviceTier": "fast", "rates": {"input": "1"}}]}
+        ucloud = module["UCLOUD"]
+        catalog["custom"]["providers"]["ucloud"] = {"models": {
+            ucloud: {"rates": {"input": "0.12"}, "note": "internal"},
+            "internal": {"rates": {"input": "1"}},
+        }}
+        files = export(self.rows)
+        data = files["model-catalog.json"]["resources"][0]["value"]
+        self.assertNotIn("internal", str(data))
+        self.assertNotIn("unpriced", str(data))
+        self.assertEqual(data["custom"]["providers"]["ucloud"]["models"][ucloud], {"rates": {"input": "0.12"}})
+        for name in ("audio", "tiered"):
+            self.assertEqual(data["base"]["providers"]["demo"]["models"][name], models[name])
+        self.assertEqual(export([r for f in files.values() for r in f["resources"]]), files)

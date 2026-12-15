@@ -3,8 +3,8 @@
 | 文件 | 公开范围 |
 | --- | --- |
 | [models.json](models.json) | 对外模型名或通配规则，以及对应的服务商引用 |
-| [providers.json](providers.json) | 被公开模型引用的服务商、协议和已核准的上游地址。其余地址显示为 `<redacted>` |
-| [model-catalog.json](model-catalog.json) | 参考价格表中的基础和自定义费率、阶梯条件。价格表条目不表示该模型已开放 |
+| [providers.json](providers.json) | 被公开模型引用的服务商名称及协议，不含地址和认证参数 |
+| [model-catalog.json](model-catalog.json) | 官方目录的费率与阶梯条件，以及已公开的 UCloud 1017 渠道价。价格表条目不表示该模型已开放 |
 
 [导出脚本](../scripts/export-public-gateway-config.py)只从允许的字段生成新对象。内部模型、认证信息、请求头、日志、流量路由和网关策略均不在公开范围内。公开仓库不连接生产管理接口。
 
@@ -20,4 +20,4 @@ for file in models.json providers.json model-catalog.json; do
 done
 ```
 
-每天北京时间 10:00 生成快照，10:10 计划启动校验和提交。两个步骤之间可能有短暂差异。可查看[任务记录](https://github.com/netcat-ai/public/actions/workflows/sync.yml)。
+每天北京时间 17:15 刷新价格，成功后生成快照。17:30 计划启动校验和提交，跳过本轮刷新前的旧快照。快照的 `publishedAt` 为发布时的 Unix 秒数，不写入三个配置文件。可查看[任务记录](https://github.com/netcat-ai/public/actions/workflows/sync.yml)。

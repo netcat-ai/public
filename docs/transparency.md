@@ -10,7 +10,7 @@
        → 上游模型服务
 ```
 
-路由关系不在文档里重复描述，直接看 `agentgateway/providers.json` 和 `agentgateway/models.json`：每个对外模型名指向哪个 provider、服务商协议和经核准公开的地址都写在里面，其他地址已隐藏。这些文件由脚本从生产导出，不是手写的说明。
+路由关系不在文档里重复描述，直接看 `agentgateway/providers.json` 和 `agentgateway/models.json`：每个对外模型名对应的 provider 和协议都写在里面，上游地址不对外展示。这些文件由脚本从生产导出，不是手写的说明。
 
 ## 支持的协议
 
