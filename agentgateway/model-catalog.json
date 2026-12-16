@@ -1604,7 +1604,27 @@
                     "cacheWrite": "2.1",
                     "input": "1.68",
                     "output": "5.28"
-                  }
+                  },
+                  "tiers": [
+                    {
+                      "rates": {
+                        "cacheRead": "0.156",
+                        "cacheWrite": "1.05",
+                        "input": "0.84",
+                        "output": "2.64"
+                      },
+                      "serviceTier": "flex"
+                    },
+                    {
+                      "rates": {
+                        "cacheRead": "0.546",
+                        "cacheWrite": "3.675",
+                        "input": "2.94",
+                        "output": "9.24"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
                 },
                 "global.zai.glm-5.4": {
                   "rates": {
@@ -1612,7 +1632,27 @@
                     "cacheWrite": "1.75",
                     "input": "1.4",
                     "output": "4.4"
-                  }
+                  },
+                  "tiers": [
+                    {
+                      "rates": {
+                        "cacheRead": "0.13",
+                        "cacheWrite": "0.875",
+                        "input": "0.7",
+                        "output": "2.2"
+                      },
+                      "serviceTier": "flex"
+                    },
+                    {
+                      "rates": {
+                        "cacheRead": "0.455",
+                        "cacheWrite": "3.0625",
+                        "input": "2.45",
+                        "output": "7.7"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
                 },
                 "google.gemma-3-12b-it": {
                   "rates": {
@@ -3723,7 +3763,27 @@
                     "cacheWrite": "2.31",
                     "input": "1.848",
                     "output": "5.808"
-                  }
+                  },
+                  "tiers": [
+                    {
+                      "rates": {
+                        "cacheRead": "0.1716",
+                        "cacheWrite": "1.155",
+                        "input": "0.924",
+                        "output": "2.904"
+                      },
+                      "serviceTier": "flex"
+                    },
+                    {
+                      "rates": {
+                        "cacheRead": "0.6006",
+                        "cacheWrite": "4.0425",
+                        "input": "3.234",
+                        "output": "10.164"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
                 },
                 "us.zai.glm-5.4": {
                   "rates": {
@@ -3731,7 +3791,27 @@
                     "cacheWrite": "1.925",
                     "input": "1.54",
                     "output": "4.84"
-                  }
+                  },
+                  "tiers": [
+                    {
+                      "rates": {
+                        "cacheRead": "0.143",
+                        "cacheWrite": "0.9625",
+                        "input": "0.77",
+                        "output": "2.42"
+                      },
+                      "serviceTier": "flex"
+                    },
+                    {
+                      "rates": {
+                        "cacheRead": "0.5005",
+                        "cacheWrite": "3.36875",
+                        "input": "2.695",
+                        "output": "8.47"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
                 },
                 "writer.palmyra-vision-7b": {
                   "rates": {
@@ -4128,6 +4208,13 @@
                     "output": "0.51"
                   }
                 },
+                "deepseek-v4-flash-0731": {
+                  "rates": {
+                    "cacheRead": "0.014",
+                    "input": "0.44",
+                    "output": "1.32"
+                  }
+                },
                 "deepseek-v4-pro": {
                   "rates": {
                     "cacheRead": "0.145",
@@ -4136,6 +4223,13 @@
                   }
                 },
                 "deepseek-v4.1-flash": {
+                  "rates": {
+                    "cacheRead": "0.006",
+                    "input": "0.3",
+                    "output": "1.2"
+                  }
+                },
+                "deepseek-v4.1-flash-1017": {
                   "rates": {
                     "cacheRead": "0.006",
                     "input": "0.3",
@@ -5108,6 +5202,23 @@
                     "output": "2.5"
                   }
                 },
+                "grok-4.3": {
+                  "rates": {
+                    "cacheRead": "0.2",
+                    "input": "1.25",
+                    "output": "2.5"
+                  },
+                  "tiers": [
+                    {
+                      "contextOver": 199999,
+                      "rates": {
+                        "cacheRead": "0.4",
+                        "input": "2.5",
+                        "output": "5"
+                      }
+                    }
+                  ]
+                },
                 "grok-4.6": {
                   "rates": {
                     "cacheRead": "0.5",
@@ -5202,6 +5313,25 @@
                   "rates": {
                     "input": "0.042",
                     "output": "0"
+                  }
+                },
+                "mistral-large-3": {
+                  "rates": {
+                    "input": "0.5",
+                    "output": "1.5"
+                  }
+                },
+                "mistral-large-4-latest": {
+                  "rates": {
+                    "cacheRead": "0.07",
+                    "input": "0.7",
+                    "output": "2.1"
+                  }
+                },
+                "mistral-medium-3-5": {
+                  "rates": {
+                    "input": "1.5",
+                    "output": "7.5"
                   }
                 },
                 "mistral-small-2503": {
@@ -5334,6 +5464,13 @@
                     "output": "2.4"
                   }
                 },
+                "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+                  "rates": {
+                    "cacheRead": "0.007",
+                    "input": "0.3",
+                    "output": "1.2"
+                  }
+                },
                 "deepseek-ai/DeepSeek-V4.1-Flash-Fast": {
                   "rates": {
                     "cacheRead": "0.014",
@@ -5441,6 +5578,13 @@
                     "cacheRead": "0.35",
                     "input": "0.35",
                     "output": "0.75"
+                  }
+                },
+                "inkling-2-small": {
+                  "rates": {
+                    "cacheRead": "0.19",
+                    "input": "0.19",
+                    "output": "1.5"
                   }
                 },
                 "qwen-3.8-27b": {
@@ -5562,17 +5706,6 @@
             },
             "copilot": {
               "models": {
-                "claude-fable-5": {
-                  "rates": {
-                    "cacheRead": "1",
-                    "cacheWrite": "12.5",
-                    "cacheWriteDetails": {
-                      "1h": "20"
-                    },
-                    "input": "10",
-                    "output": "50"
-                  }
-                },
                 "claude-fable-5.1": {
                   "rates": {
                     "cacheRead": "0.25",
@@ -5684,20 +5817,6 @@
                     },
                     "input": "2",
                     "output": "10"
-                  }
-                },
-                "gemini-3.8-flash": {
-                  "rates": {
-                    "cacheRead": "0.075",
-                    "input": "0.75",
-                    "output": "3.75"
-                  }
-                },
-                "gemini-4-argon": {
-                  "rates": {
-                    "cacheRead": "0.2",
-                    "input": "4",
-                    "output": "20"
                   }
                 },
                 "gemini-4-carbon": {
@@ -5948,23 +6067,6 @@
                     }
                   ]
                 },
-                "grok-4.6": {
-                  "rates": {
-                    "cacheRead": "0.5",
-                    "input": "2",
-                    "output": "6"
-                  },
-                  "tiers": [
-                    {
-                      "contextOver": 200000,
-                      "rates": {
-                        "cacheRead": "1",
-                        "input": "4",
-                        "output": "12"
-                      }
-                    }
-                  ]
-                },
                 "grok-4.7": {
                   "rates": {
                     "cacheRead": "0.5",
@@ -5987,6 +6089,13 @@
                     "cacheRead": "0.3",
                     "input": "3",
                     "output": "15"
+                  }
+                },
+                "kimi-k3.1-pro": {
+                  "rates": {
+                    "cacheRead": "0.2",
+                    "input": "2",
+                    "output": "10"
                   }
                 },
                 "mai-code-1.1-flash": {
@@ -6031,8 +6140,8 @@
                 "Qwen/Qwen3.8-27B": {
                   "rates": {
                     "cacheRead": "0.15",
-                    "input": "0.4",
-                    "output": "3"
+                    "input": "0.35",
+                    "output": "2.5"
                   }
                 },
                 "deepseek-ai/DeepSeek-V3.1": {
@@ -6044,15 +6153,15 @@
                 },
                 "deepseek-ai/DeepSeek-V4-Flash-0731": {
                   "rates": {
-                    "cacheRead": "0.05",
-                    "input": "0.13",
-                    "output": "0.27"
+                    "cacheRead": "0.015",
+                    "input": "0.06",
+                    "output": "0.18"
                   }
                 },
                 "deepseek-ai/DeepSeek-V4-Pro-0813": {
                   "rates": {
                     "cacheRead": "0.044",
-                    "input": "1.31",
+                    "input": "1.27",
                     "output": "3.96"
                   }
                 },
@@ -6068,6 +6177,13 @@
                     "cacheRead": "0.006",
                     "input": "0.3",
                     "output": "1.2"
+                  }
+                },
+                "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+                  "rates": {
+                    "cacheRead": "0.003",
+                    "input": "0.15",
+                    "output": "0.6"
                   }
                 },
                 "google/gemma-4-26B-A4B-it": {
@@ -8097,6 +8213,13 @@
                     }
                   ]
                 },
+                "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+                  "rates": {
+                    "cacheRead": "0.00294",
+                    "input": "0.098",
+                    "output": "0.294"
+                  }
+                },
                 "google/embeddinggemma-2": {
                   "rates": {
                     "input": "0.02",
@@ -9336,6 +9459,13 @@
                     "output": "0.9"
                   }
                 },
+                "accounts/fireworks/routers/deepseek-v4p1-flash-1214-spot": {
+                  "rates": {
+                    "cacheRead": "0.0015",
+                    "input": "0.075",
+                    "output": "0.3"
+                  }
+                },
                 "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast": {
                   "rates": {
                     "cacheRead": "0.0075",
@@ -9359,6 +9489,13 @@
                       "serviceTier": "priority"
                     }
                   ]
+                },
+                "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us-spot": {
+                  "rates": {
+                    "cacheRead": "0.001875",
+                    "input": "0.09375",
+                    "output": "0.375"
+                  }
                 },
                 "accounts/fireworks/routers/deepseek-v4p1-flash-spot": {
                   "rates": {
@@ -11443,6 +11580,27 @@
                     "output": "5"
                   }
                 },
+                "gemini-robotics-er-2-streaming-preview": {
+                  "rates": {
+                    "input": "1",
+                    "inputAudio": "1",
+                    "output": "5"
+                  }
+                },
+                "gemini-transcribe-1": {
+                  "rates": {
+                    "input": "1.25",
+                    "inputAudio": "1.25",
+                    "output": "7.5"
+                  }
+                },
+                "gemini-transcribe-live-1": {
+                  "rates": {
+                    "input": "2.5",
+                    "inputAudio": "2.5",
+                    "output": "15"
+                  }
+                },
                 "google/gemma-4-26b-a4b-it-maas": {
                   "rates": {
                     "cacheRead": "0.015",
@@ -11490,6 +11648,13 @@
                       }
                     }
                   ]
+                },
+                "muse-ember-1.1": {
+                  "rates": {
+                    "cacheRead": "0.002",
+                    "input": "0.07",
+                    "output": "0.35"
+                  }
                 },
                 "muse-spark-1.3": {
                   "rates": {
@@ -11680,9 +11845,9 @@
               "models": {
                 "Amazon-FMR/Ergo": {
                   "rates": {
-                    "cacheRead": "0.025",
-                    "input": "0.75",
-                    "output": "2.3"
+                    "cacheRead": "0.02574",
+                    "input": "0.78",
+                    "output": "2.34"
                   }
                 },
                 "BAAI/bge-base-en-v1.5": {
@@ -11714,6 +11879,12 @@
                   "rates": {
                     "input": "2.5",
                     "output": "10"
+                  }
+                },
+                "CohereLabs/c4ai-command-r-08-2024": {
+                  "rates": {
+                    "input": "0.15",
+                    "output": "0.6"
                   }
                 },
                 "CohereLabs/c4ai-command-r-plus-08-2024": {
@@ -12068,9 +12239,9 @@
                 },
                 "deepseek-ai/DeepSeek-V4-Pro": {
                   "rates": {
-                    "cacheRead": "0.22",
-                    "input": "0.625448",
-                    "output": "1.5075"
+                    "cacheRead": "0.23",
+                    "input": "0.49024",
+                    "output": "1.5027"
                   }
                 },
                 "deepseek-ai/DeepSeek-V4-Pro-0813": {
@@ -12134,9 +12305,9 @@
                 },
                 "google/gemma-4-26B-A4B-it": {
                   "rates": {
-                    "cacheRead": "0.03825",
-                    "input": "0.0765",
-                    "output": "0.2295"
+                    "cacheRead": "0.045",
+                    "input": "0.08",
+                    "output": "0.22"
                   }
                 },
                 "google/gemma-4-31B-it": {
@@ -12346,9 +12517,9 @@
                 },
                 "reflection/Beam-1.0-501B-A23B": {
                   "rates": {
-                    "cacheRead": "0.05",
-                    "input": "0.25",
-                    "output": "1"
+                    "cacheRead": "0.015",
+                    "input": "0.125",
+                    "output": "0.4"
                   }
                 },
                 "tencent/Hy4": {
@@ -12441,9 +12612,9 @@
                 },
                 "zai-org/GLM-5.3-Flash": {
                   "rates": {
-                    "cacheRead": "0.03",
-                    "input": "0.0356",
-                    "output": "0.0815"
+                    "cacheRead": "0.041",
+                    "input": "0.042",
+                    "output": "0.184"
                   }
                 }
               }
@@ -12681,6 +12852,7 @@
                 },
                 "voxtral-small-2507": {
                   "rates": {
+                    "cacheRead": "0.01",
                     "input": "0.1",
                     "output": "0.3",
                     "perAudioMinute": "0.004"
@@ -12688,6 +12860,7 @@
                 },
                 "voxtral-small-latest": {
                   "rates": {
+                    "cacheRead": "0.01",
                     "input": "0.1",
                     "output": "0.3",
                     "perAudioMinute": "0.004"
@@ -15853,6 +16026,13 @@
                     "cacheRead": "0.004",
                     "input": "0.2",
                     "output": "0.8"
+                  }
+                },
+                "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+                  "rates": {
+                    "cacheRead": "0.0048",
+                    "input": "0.24",
+                    "output": "0.96"
                   }
                 },
                 "elorian-labs/glimpse-1.0": {
