@@ -1559,6 +1559,25 @@
                     }
                   ]
                 },
+                "global.openai.gpt-6.3-astra": {
+                  "rates": {
+                    "cacheRead": "0.4",
+                    "cacheWrite": "10",
+                    "input": "8",
+                    "output": "40"
+                  },
+                  "tiers": [
+                    {
+                      "contextOver": 272000,
+                      "rates": {
+                        "cacheRead": "0.8",
+                        "cacheWrite": "20",
+                        "input": "16",
+                        "output": "60"
+                      }
+                    }
+                  ]
+                },
                 "global.twelvelabs.pegasus-1-5-v1:0": {
                   "rates": {
                     "input": "0",
@@ -2675,6 +2694,25 @@
                     }
                   ]
                 },
+                "openai.gpt-6.3-astra": {
+                  "rates": {
+                    "cacheRead": "0.44",
+                    "cacheWrite": "11",
+                    "input": "8.8",
+                    "output": "44"
+                  },
+                  "tiers": [
+                    {
+                      "contextOver": 272000,
+                      "rates": {
+                        "cacheRead": "0.88",
+                        "cacheWrite": "22",
+                        "input": "17.6",
+                        "output": "66"
+                      }
+                    }
+                  ]
+                },
                 "openai.gpt-oss-120b": {
                   "rates": {
                     "input": "0.15",
@@ -3624,6 +3662,25 @@
                         "cacheWrite": "5.5",
                         "input": "4.4",
                         "output": "16.5"
+                      }
+                    }
+                  ]
+                },
+                "us.openai.gpt-6.3-astra": {
+                  "rates": {
+                    "cacheRead": "0.44",
+                    "cacheWrite": "11",
+                    "input": "8.8",
+                    "output": "44"
+                  },
+                  "tiers": [
+                    {
+                      "contextOver": 272000,
+                      "rates": {
+                        "cacheRead": "0.88",
+                        "cacheWrite": "22",
+                        "input": "17.6",
+                        "output": "66"
                       }
                     }
                   ]
@@ -5849,6 +5906,31 @@
                     }
                   ]
                 },
+                "gpt-6.3-astra": {
+                  "rates": {
+                    "cacheRead": "0.4",
+                    "cacheWrite": "10",
+                    "input": "8",
+                    "output": "40"
+                  },
+                  "tiers": [
+                    {
+                      "contextOver": 272000,
+                      "rates": {
+                        "cacheRead": "0.8",
+                        "cacheWrite": "20",
+                        "input": "16",
+                        "output": "60"
+                      }
+                    }
+                  ]
+                },
+                "gpt-image-2.5-flare": {
+                  "rates": {
+                    "cacheRead": "1.25",
+                    "input": "5"
+                  }
+                },
                 "grok-4.5": {
                   "rates": {
                     "cacheRead": "0.5",
@@ -6344,6 +6426,13 @@
                     }
                   ]
                 },
+                "system.ai.deepseek-v4-1-flash-1017-fast": {
+                  "rates": {
+                    "cacheRead": "0.014",
+                    "input": "0.6",
+                    "output": "2.4"
+                  }
+                },
                 "system.ai.gemini-3-1-flash-lite": {
                   "rates": {
                     "cacheRead": "0.025",
@@ -6565,22 +6654,12 @@
                     }
                   ]
                 },
-                "system.ai.gpt-5": {
+                "system.ai.glm-5-4": {
                   "rates": {
-                    "cacheRead": "0.125",
-                    "input": "1.25",
-                    "output": "10"
-                  },
-                  "tiers": [
-                    {
-                      "rates": {
-                        "cacheRead": "0.25",
-                        "input": "2.5",
-                        "output": "20"
-                      },
-                      "serviceTier": "priority"
-                    }
-                  ]
+                    "cacheRead": "0.26",
+                    "input": "1.4",
+                    "output": "4.4"
+                  }
                 },
                 "system.ai.gpt-5-1": {
                   "rates": {
@@ -6853,30 +6932,6 @@
                       "serviceTier": "priority"
                     }
                   ]
-                },
-                "system.ai.gpt-5-mini": {
-                  "rates": {
-                    "cacheRead": "0.025",
-                    "input": "0.25",
-                    "output": "2"
-                  },
-                  "tiers": [
-                    {
-                      "rates": {
-                        "cacheRead": "0.045",
-                        "input": "0.45",
-                        "output": "3.6"
-                      },
-                      "serviceTier": "priority"
-                    }
-                  ]
-                },
-                "system.ai.gpt-5-nano": {
-                  "rates": {
-                    "cacheRead": "0.005",
-                    "input": "0.05",
-                    "output": "0.4"
-                  }
                 },
                 "system.ai.gpt-6-1-sol": {
                   "rates": {
@@ -7208,6 +7263,13 @@
                     "cacheRead": "0.2",
                     "input": "2",
                     "output": "10"
+                  }
+                },
+                "system.ai.kimi-k3-1-pro-fast": {
+                  "rates": {
+                    "cacheRead": "0.4",
+                    "input": "4",
+                    "output": "20"
                   }
                 },
                 "system.ai.llama-4-maverick": {
@@ -7770,36 +7832,6 @@
                     "output": "1.875"
                   }
                 },
-                "Sao10K/L3-8B-Lunaris-v1-Turbo": {
-                  "rates": {
-                    "input": "0.04",
-                    "output": "0.05"
-                  },
-                  "tiers": [
-                    {
-                      "rates": {
-                        "input": "0.032",
-                        "output": "0.04"
-                      },
-                      "serviceTier": "flex"
-                    }
-                  ]
-                },
-                "Sao10K/L3.1-70B-Euryale-v2.2": {
-                  "rates": {
-                    "input": "0.85",
-                    "output": "0.85"
-                  },
-                  "tiers": [
-                    {
-                      "rates": {
-                        "input": "0.68",
-                        "output": "0.68"
-                      },
-                      "serviceTier": "flex"
-                    }
-                  ]
-                },
                 "XiaomiMiMo/MiMo-V2.6-Flash": {
                   "rates": {
                     "cacheRead": "0.0028",
@@ -8212,13 +8244,6 @@
                     }
                   ]
                 },
-                "ibm-granite/granite-4.2-8b": {
-                  "rates": {
-                    "cacheRead": "0.015",
-                    "input": "0.06",
-                    "output": "0.25"
-                  }
-                },
                 "inclusionAI/Ling-3.0-flash": {
                   "rates": {
                     "cacheRead": "0.012",
@@ -8494,6 +8519,13 @@
                     "output": "0"
                   }
                 },
+                "nace-ai/drex-max-v2": {
+                  "rates": {
+                    "cacheRead": "0.06",
+                    "input": "0.06",
+                    "output": "0"
+                  }
+                },
                 "nace-ai/drex-v1.5": {
                   "rates": {
                     "input": "0.04",
@@ -8741,9 +8773,9 @@
                 },
                 "thinkingmachines/Inkling-2-Small": {
                   "rates": {
-                    "cacheRead": "0.0285",
-                    "input": "0.285",
-                    "output": "0.95"
+                    "cacheRead": "0.024",
+                    "input": "0.24",
+                    "output": "0.8"
                   }
                 },
                 "thinkingmachines/Inkling-Small": {
@@ -8935,6 +8967,23 @@
                         "cacheRead": "0.0075",
                         "input": "0.375",
                         "output": "1.5"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
+                },
+                "accounts/fireworks/models/deepseek-v4p1-flash-1214": {
+                  "rates": {
+                    "cacheRead": "0.003",
+                    "input": "0.15",
+                    "output": "0.6"
+                  },
+                  "tiers": [
+                    {
+                      "rates": {
+                        "cacheRead": "0.00375",
+                        "input": "0.1875",
+                        "output": "0.75"
                       },
                       "serviceTier": "priority"
                     }
@@ -9286,6 +9335,30 @@
                     "input": "0.225",
                     "output": "0.9"
                   }
+                },
+                "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast": {
+                  "rates": {
+                    "cacheRead": "0.0075",
+                    "input": "0.375",
+                    "output": "1.5"
+                  }
+                },
+                "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us": {
+                  "rates": {
+                    "cacheRead": "0.00375",
+                    "input": "0.1875",
+                    "output": "0.75"
+                  },
+                  "tiers": [
+                    {
+                      "rates": {
+                        "cacheRead": "0.004688",
+                        "input": "0.234375",
+                        "output": "0.9375"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
                 },
                 "accounts/fireworks/routers/deepseek-v4p1-flash-spot": {
                   "rates": {
@@ -11607,9 +11680,9 @@
               "models": {
                 "Amazon-FMR/Ergo": {
                   "rates": {
-                    "cacheRead": "0.03",
-                    "input": "0.8",
-                    "output": "2.5"
+                    "cacheRead": "0.025",
+                    "input": "0.75",
+                    "output": "2.3"
                   }
                 },
                 "BAAI/bge-base-en-v1.5": {
@@ -11635,6 +11708,24 @@
                     "cacheRead": "0.1",
                     "input": "0.1",
                     "output": "0.2"
+                  }
+                },
+                "CohereLabs/c4ai-command-a-03-2025": {
+                  "rates": {
+                    "input": "2.5",
+                    "output": "10"
+                  }
+                },
+                "CohereLabs/c4ai-command-r-plus-08-2024": {
+                  "rates": {
+                    "input": "2.5",
+                    "output": "10"
+                  }
+                },
+                "CohereLabs/c4ai-command-r7b-12-2024": {
+                  "rates": {
+                    "input": "0.0375",
+                    "output": "0.15"
                   }
                 },
                 "CohereLabs/command-a-plus-05-2026-bf16": {
@@ -11686,9 +11777,9 @@
                 },
                 "MiniMaxAI/MiniMax-M3.1-Flash": {
                   "rates": {
-                    "cacheRead": "0.04",
-                    "input": "0.05",
-                    "output": "0.12"
+                    "cacheRead": "0.0075",
+                    "input": "0.09",
+                    "output": "0.45"
                   }
                 },
                 "NousResearch/Hermes-4-405B": {
@@ -11847,9 +11938,9 @@
                 },
                 "Qwen/Qwen3.6-35B-A3B": {
                   "rates": {
-                    "cacheRead": "0.099",
-                    "input": "0.11",
-                    "output": "0.824"
+                    "cacheRead": "0.035",
+                    "input": "0.1",
+                    "output": "0.89"
                   }
                 },
                 "Qwen/Qwen3.8-2.4T-A95B": {
@@ -11875,8 +11966,9 @@
                 },
                 "Qwen/Qwen4-35B-A3B": {
                   "rates": {
-                    "input": "0.04",
-                    "output": "0.3"
+                    "cacheRead": "0.0024",
+                    "input": "0.048",
+                    "output": "0.288"
                   }
                 },
                 "RadixArk/DaisyRose-27B": {
@@ -11907,8 +11999,8 @@
                 },
                 "XiaomiMiMo/MiMo-V2.6-Flash-RL": {
                   "rates": {
-                    "cacheRead": "0.0028",
-                    "input": "0.14",
+                    "cacheRead": "0.05",
+                    "input": "0.3",
                     "output": "0.28"
                   }
                 },
@@ -11976,9 +12068,9 @@
                 },
                 "deepseek-ai/DeepSeek-V4-Pro": {
                   "rates": {
-                    "cacheRead": "0.23",
-                    "input": "0.45137",
-                    "output": "1.5368"
+                    "cacheRead": "0.22",
+                    "input": "0.625448",
+                    "output": "1.5075"
                   }
                 },
                 "deepseek-ai/DeepSeek-V4-Pro-0813": {
@@ -11997,9 +12089,16 @@
                 },
                 "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
                   "rates": {
-                    "cacheRead": "0.0013",
-                    "input": "0.026",
-                    "output": "0.26"
+                    "cacheRead": "0.006",
+                    "input": "0.08",
+                    "output": "0.1"
+                  }
+                },
+                "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+                  "rates": {
+                    "cacheRead": "0.006",
+                    "input": "0.08",
+                    "output": "0.1"
                   }
                 },
                 "dphn/Dolphin-Mistral-24B-Venice-Edition": {
@@ -12035,9 +12134,9 @@
                 },
                 "google/gemma-4-26B-A4B-it": {
                   "rates": {
-                    "cacheRead": "0.03375",
-                    "input": "0.0675",
-                    "output": "0.2025"
+                    "cacheRead": "0.03825",
+                    "input": "0.0765",
+                    "output": "0.2295"
                   }
                 },
                 "google/gemma-4-31B-it": {
@@ -12132,9 +12231,9 @@
                 },
                 "meta-models/Muse-Glimmer-30B": {
                   "rates": {
-                    "cacheRead": "0.03",
-                    "input": "0.25",
-                    "output": "1.1"
+                    "cacheRead": "0.02",
+                    "input": "0.13",
+                    "output": "0.9"
                   }
                 },
                 "meta-models/Muse-Spark-Open-816B-A42B": {
@@ -12344,7 +12443,7 @@
                   "rates": {
                     "cacheRead": "0.03",
                     "input": "0.0356",
-                    "output": "0.0784"
+                    "output": "0.0815"
                   }
                 }
               }
@@ -12897,7 +12996,8 @@
                   "rates": {
                     "input": "1.25",
                     "inputAudio": "1.25",
-                    "output": "5"
+                    "output": "5",
+                    "perAudioMinute": "0.003"
                   }
                 },
                 "gpt-4o-mini-tts": {
@@ -12910,87 +13010,16 @@
                   "rates": {
                     "input": "2.5",
                     "inputAudio": "2.5",
-                    "output": "10"
+                    "output": "10",
+                    "perAudioMinute": "0.006"
                   }
                 },
                 "gpt-4o-transcribe-diarize": {
                   "rates": {
                     "input": "2.5",
                     "inputAudio": "2.5",
-                    "output": "10"
-                  }
-                },
-                "gpt-5": {
-                  "rates": {
-                    "cacheRead": "0.125",
-                    "input": "1.25",
-                    "output": "10"
-                  },
-                  "tiers": [
-                    {
-                      "rates": {
-                        "cacheRead": "0.0625",
-                        "input": "0.625",
-                        "output": "5"
-                      },
-                      "serviceTier": "flex"
-                    },
-                    {
-                      "rates": {
-                        "cacheRead": "0.25",
-                        "input": "2.5",
-                        "output": "20"
-                      },
-                      "serviceTier": "priority"
-                    }
-                  ]
-                },
-                "gpt-5-mini": {
-                  "rates": {
-                    "cacheRead": "0.025",
-                    "input": "0.25",
-                    "output": "2"
-                  },
-                  "tiers": [
-                    {
-                      "rates": {
-                        "cacheRead": "0.0125",
-                        "input": "0.125",
-                        "output": "1"
-                      },
-                      "serviceTier": "flex"
-                    },
-                    {
-                      "rates": {
-                        "cacheRead": "0.045",
-                        "input": "0.45",
-                        "output": "3.6"
-                      },
-                      "serviceTier": "priority"
-                    }
-                  ]
-                },
-                "gpt-5-nano": {
-                  "rates": {
-                    "cacheRead": "0.005",
-                    "input": "0.05",
-                    "output": "0.4"
-                  },
-                  "tiers": [
-                    {
-                      "rates": {
-                        "cacheRead": "0.0025",
-                        "input": "0.025",
-                        "output": "0.2"
-                      },
-                      "serviceTier": "flex"
-                    }
-                  ]
-                },
-                "gpt-5-pro": {
-                  "rates": {
-                    "input": "15",
-                    "output": "120"
+                    "output": "10",
+                    "perAudioMinute": "0.006"
                   }
                 },
                 "gpt-5-search-api": {
@@ -13822,6 +13851,56 @@
                     }
                   ]
                 },
+                "gpt-6-luna-healthcare": {
+                  "rates": {
+                    "cacheRead": "0.01",
+                    "cacheWrite": "0.125",
+                    "cacheWriteDetails": {
+                      "12h": "0.25"
+                    },
+                    "input": "0.1",
+                    "output": "0.5"
+                  },
+                  "tiers": [
+                    {
+                      "contextOver": 272000,
+                      "rates": {
+                        "cacheRead": "0.02",
+                        "cacheWrite": "0.25",
+                        "cacheWriteDetails": {
+                          "12h": "0.5"
+                        },
+                        "input": "0.2",
+                        "output": "0.75"
+                      }
+                    },
+                    {
+                      "rates": {
+                        "cacheRead": "0.02",
+                        "cacheWrite": "0.25",
+                        "cacheWriteDetails": {
+                          "12h": "0.5"
+                        },
+                        "input": "0.2",
+                        "output": "1"
+                      },
+                      "serviceTier": "priority"
+                    },
+                    {
+                      "contextOver": 272000,
+                      "rates": {
+                        "cacheRead": "0.04",
+                        "cacheWrite": "0.5",
+                        "cacheWriteDetails": {
+                          "12h": "1"
+                        },
+                        "input": "0.4",
+                        "output": "1.5"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
+                },
                 "gpt-6-sol": {
                   "rates": {
                     "cacheRead": "0.2",
@@ -14078,6 +14157,56 @@
                         "output": "3.75"
                       },
                       "serviceTier": "flex"
+                    },
+                    {
+                      "rates": {
+                        "cacheRead": "0.1",
+                        "cacheWrite": "2.5",
+                        "cacheWriteDetails": {
+                          "12h": "5"
+                        },
+                        "input": "2",
+                        "output": "10"
+                      },
+                      "serviceTier": "priority"
+                    },
+                    {
+                      "contextOver": 272000,
+                      "rates": {
+                        "cacheRead": "0.2",
+                        "cacheWrite": "5",
+                        "cacheWriteDetails": {
+                          "12h": "10"
+                        },
+                        "input": "4",
+                        "output": "15"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
+                },
+                "gpt-6.1-terra-healthcare": {
+                  "rates": {
+                    "cacheRead": "0.05",
+                    "cacheWrite": "1.25",
+                    "cacheWriteDetails": {
+                      "12h": "2.5"
+                    },
+                    "input": "1",
+                    "output": "5"
+                  },
+                  "tiers": [
+                    {
+                      "contextOver": 272000,
+                      "rates": {
+                        "cacheRead": "0.1",
+                        "cacheWrite": "2.5",
+                        "cacheWriteDetails": {
+                          "12h": "5"
+                        },
+                        "input": "2",
+                        "output": "7.5"
+                      }
                     },
                     {
                       "rates": {
@@ -14409,6 +14538,56 @@
                     }
                   ]
                 },
+                "gpt-6.3-astra-healthcare": {
+                  "rates": {
+                    "cacheRead": "0.4",
+                    "cacheWrite": "10",
+                    "cacheWriteDetails": {
+                      "12h": "20"
+                    },
+                    "input": "8",
+                    "output": "40"
+                  },
+                  "tiers": [
+                    {
+                      "contextOver": 272000,
+                      "rates": {
+                        "cacheRead": "0.8",
+                        "cacheWrite": "20",
+                        "cacheWriteDetails": {
+                          "12h": "40"
+                        },
+                        "input": "16",
+                        "output": "60"
+                      }
+                    },
+                    {
+                      "rates": {
+                        "cacheRead": "0.8",
+                        "cacheWrite": "20",
+                        "cacheWriteDetails": {
+                          "12h": "40"
+                        },
+                        "input": "16",
+                        "output": "80"
+                      },
+                      "serviceTier": "priority"
+                    },
+                    {
+                      "contextOver": 272000,
+                      "rates": {
+                        "cacheRead": "1.6",
+                        "cacheWrite": "40",
+                        "cacheWriteDetails": {
+                          "12h": "80"
+                        },
+                        "input": "32",
+                        "output": "120"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
+                },
                 "gpt-audio": {
                   "rates": {
                     "input": "2.5",
@@ -14631,37 +14810,6 @@
                 "gpt-transcribe": {
                   "rates": {
                     "perAudioMinute": "0.0045"
-                  }
-                },
-                "o3": {
-                  "rates": {
-                    "cacheRead": "0.5",
-                    "input": "2",
-                    "output": "8"
-                  },
-                  "tiers": [
-                    {
-                      "rates": {
-                        "cacheRead": "0.25",
-                        "input": "1",
-                        "output": "4"
-                      },
-                      "serviceTier": "flex"
-                    },
-                    {
-                      "rates": {
-                        "cacheRead": "0.875",
-                        "input": "3.5",
-                        "output": "14"
-                      },
-                      "serviceTier": "priority"
-                    }
-                  ]
-                },
-                "o3-pro": {
-                  "rates": {
-                    "input": "20",
-                    "output": "80"
                   }
                 },
                 "omni-moderation-latest": {
@@ -15677,38 +15825,6 @@
                   "rates": {
                     "input": "0.17",
                     "output": "0.25"
-                  }
-                },
-                "Qwen/Qwen3.6-Plus": {
-                  "rates": {
-                    "input": "0.5",
-                    "output": "3"
-                  }
-                },
-                "Qwen/Qwen3.7-Max": {
-                  "rates": {
-                    "cacheRead": "0.5",
-                    "input": "2.5",
-                    "output": "7.5"
-                  }
-                },
-                "Qwen/Qwen3.7-Plus": {
-                  "rates": {
-                    "input": "0.32",
-                    "output": "1.28"
-                  }
-                },
-                "Qwen/Qwen3.8-Flash": {
-                  "rates": {
-                    "input": "0.15",
-                    "output": "0.47"
-                  }
-                },
-                "Qwen/Qwen4-Max": {
-                  "rates": {
-                    "cacheRead": "0.075",
-                    "input": "1.5",
-                    "output": "4.5"
                   }
                 },
                 "deepseek-ai/DeepSeek-V4.1-Flash": {
