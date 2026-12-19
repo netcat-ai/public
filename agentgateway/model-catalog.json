@@ -1797,6 +1797,31 @@
                     "output": "5.5"
                   }
                 },
+                "in.anthropic.claude-haiku-5-5": {
+                  "rates": {
+                    "cacheRead": "0.011",
+                    "cacheWrite": "0.1375",
+                    "cacheWriteDetails": {
+                      "1h": "0.22"
+                    },
+                    "input": "0.11",
+                    "output": "0.55"
+                  },
+                  "tiers": [
+                    {
+                      "contextOver": 100000,
+                      "rates": {
+                        "cacheRead": "0.055",
+                        "cacheWrite": "0.6875",
+                        "cacheWriteDetails": {
+                          "1h": "1.1"
+                        },
+                        "input": "0.55",
+                        "output": "2.75"
+                      }
+                    }
+                  ]
+                },
                 "in.anthropic.claude-opus-5": {
                   "rates": {
                     "cacheRead": "0.55",
@@ -5334,6 +5359,16 @@
                     "input": "1.75"
                   }
                 },
+                "mai-image-2.7": {
+                  "rates": {
+                    "input": "5"
+                  }
+                },
+                "mai-image-2.7-flash": {
+                  "rates": {
+                    "input": "1.75"
+                  }
+                },
                 "microsoft-decision-1.1": {
                   "rates": {
                     "input": "0.042",
@@ -6172,8 +6207,8 @@
                 "Qwen/Qwen3.8-27B": {
                   "rates": {
                     "cacheRead": "0.15",
-                    "input": "0.35",
-                    "output": "2.5"
+                    "input": "0.2",
+                    "output": "1.25"
                   }
                 },
                 "deepseek-ai/DeepSeek-V3.1": {
@@ -6208,7 +6243,7 @@
                   "rates": {
                     "cacheRead": "0.006",
                     "input": "0.3",
-                    "output": "1.2"
+                    "output": "0.6"
                   }
                 },
                 "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
@@ -7987,9 +8022,9 @@
                 },
                 "RadixArk/DaisyRose-27B": {
                   "rates": {
-                    "cacheRead": "0.0375",
-                    "input": "0.15",
-                    "output": "1.875"
+                    "cacheRead": "0.05",
+                    "input": "0.2",
+                    "output": "2.5"
                   }
                 },
                 "XiaomiMiMo/MiMo-V2.6-Flash": {
@@ -8946,9 +8981,9 @@
                 },
                 "thinkingmachines/Inkling-2-Small": {
                   "rates": {
-                    "cacheRead": "0.027",
-                    "input": "0.27",
-                    "output": "0.9"
+                    "cacheRead": "0.03",
+                    "input": "0.3",
+                    "output": "1"
                   }
                 },
                 "thinkingmachines/Inkling-Small": {
@@ -9514,6 +9549,20 @@
                     "cacheRead": "0.0045",
                     "input": "0.225",
                     "output": "0.9"
+                  }
+                },
+                "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex": {
+                  "rates": {
+                    "cacheRead": "0",
+                    "input": "0.075",
+                    "output": "0.6"
+                  }
+                },
+                "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex-spot": {
+                  "rates": {
+                    "cacheRead": "0",
+                    "input": "0.0375",
+                    "output": "0.3"
                   }
                 },
                 "accounts/fireworks/routers/deepseek-v4p1-flash-1214-spot": {
@@ -10696,6 +10745,23 @@
                       "serviceTier": "priority"
                     }
                   ]
+                },
+                "gemini-live-1": {
+                  "rates": {
+                    "cacheRead": "0.0375",
+                    "input": "0.75",
+                    "inputAudio": "3",
+                    "output": "4.5",
+                    "outputAudio": "12"
+                  }
+                },
+                "gemini-live-duplex-1": {
+                  "rates": {
+                    "cacheRead": "0.075",
+                    "input": "1.5",
+                    "output": "7.5",
+                    "perAudioMinute": "0.09"
+                  }
                 },
                 "gemini-nano-banana-2.1": {
                   "rates": {
@@ -11908,9 +11974,9 @@
               "models": {
                 "Amazon-FMR/Ergo": {
                   "rates": {
-                    "cacheRead": "0.02",
-                    "input": "0.67",
-                    "output": "2.2"
+                    "cacheRead": "0.02574",
+                    "input": "0.78",
+                    "output": "2.34"
                   }
                 },
                 "BAAI/bge-base-en-v1.5": {
@@ -12011,9 +12077,9 @@
                 },
                 "MiniMaxAI/MiniMax-M3.1-Flash": {
                   "rates": {
-                    "cacheRead": "0.0075",
-                    "input": "0.09",
-                    "output": "0.45"
+                    "cacheRead": "0.00975",
+                    "input": "0.0975",
+                    "output": "0.39"
                   }
                 },
                 "NousResearch/Hermes-4-405B": {
@@ -12159,9 +12225,9 @@
                 },
                 "Qwen/Qwen3.5-9B": {
                   "rates": {
-                    "cacheRead": "0.064",
-                    "input": "0.071",
-                    "output": "0.105"
+                    "cacheRead": "0.0765",
+                    "input": "0.085",
+                    "output": "0.125"
                   }
                 },
                 "Qwen/Qwen3.6-27B": {
@@ -12172,9 +12238,9 @@
                 },
                 "Qwen/Qwen3.6-35B-A3B": {
                   "rates": {
-                    "cacheRead": "0.035",
-                    "input": "0.1",
-                    "output": "0.89"
+                    "cacheRead": "0.108",
+                    "input": "0.12",
+                    "output": "0.9"
                   }
                 },
                 "Qwen/Qwen3.8-2.4T-A95B": {
@@ -12200,16 +12266,15 @@
                 },
                 "Qwen/Qwen4-35B-A3B": {
                   "rates": {
-                    "cacheRead": "0.0023",
-                    "input": "0.045",
-                    "output": "0.268"
+                    "input": "0.02",
+                    "output": "0.15"
                   }
                 },
                 "RadixArk/DaisyRose-27B": {
                   "rates": {
-                    "cacheRead": "0.0375",
-                    "input": "0.15",
-                    "output": "1.875"
+                    "cacheRead": "0.05",
+                    "input": "0.2",
+                    "output": "2.5"
                   }
                 },
                 "RekaAI/reka-edge-2603": {
@@ -12260,9 +12325,9 @@
                 },
                 "deepseek-ai/DeepSeek-V3-0324": {
                   "rates": {
-                    "cacheRead": "0.02",
-                    "input": "1",
-                    "output": "2.625"
+                    "cacheRead": "0.0134",
+                    "input": "0.67",
+                    "output": "1.75875"
                   }
                 },
                 "deepseek-ai/DeepSeek-V3.1": {
@@ -12375,9 +12440,9 @@
                 },
                 "google/gemma-4-31B-it": {
                   "rates": {
-                    "cacheRead": "0.1",
-                    "input": "0.34",
-                    "output": "0.1"
+                    "cacheRead": "0.08",
+                    "input": "0.096",
+                    "output": "0.288"
                   }
                 },
                 "ibm-granite/granite-4.2-8b": {
@@ -12723,25 +12788,11 @@
                     "output": "4.25"
                   }
                 },
-                "muse-spark-1.2-contributor": {
-                  "rates": {
-                    "cacheRead": "0.002",
-                    "input": "0.1",
-                    "output": "0.2"
-                  }
-                },
                 "muse-spark-1.3": {
                   "rates": {
                     "cacheRead": "0.15",
                     "input": "1.25",
                     "output": "4.25"
-                  }
-                },
-                "muse-spark-1.3-contributor": {
-                  "rates": {
-                    "cacheRead": "0.002",
-                    "input": "0.1",
-                    "output": "0.2"
                   }
                 },
                 "muse-wonder-1.0": {
@@ -12830,6 +12881,20 @@
                     "cacheRead": "0.015",
                     "input": "0.15",
                     "output": "0.15"
+                  }
+                },
+                "mistral-5-flash": {
+                  "rates": {
+                    "cacheRead": "0.025",
+                    "input": "0.21",
+                    "output": "0.6"
+                  }
+                },
+                "mistral-5-nano": {
+                  "rates": {
+                    "cacheRead": "0.0125",
+                    "input": "0.105",
+                    "output": "0.3"
                   }
                 },
                 "mistral-embed": {
@@ -12951,7 +13016,7 @@
                 },
                 "zai-glm-5-4": {
                   "rates": {
-                    "cacheRead": "0.14",
+                    "cacheRead": "0.18",
                     "input": "1.4",
                     "output": "4.4"
                   }
@@ -16099,6 +16164,13 @@
                     "output": "0.96"
                   }
                 },
+                "deepseek-ai/DeepSeek-V4.1-Flash-1214-spot": {
+                  "rates": {
+                    "cacheRead": "0.0012",
+                    "input": "0.06",
+                    "output": "0.24"
+                  }
+                },
                 "elorian-labs/glimpse-1.0": {
                   "rates": {
                     "cacheRead": "0.06",
@@ -16213,6 +16285,12 @@
                     "output": "0"
                   }
                 },
+                "jev-1.16.0": {
+                  "rates": {
+                    "input": "0.021",
+                    "output": "0"
+                  }
+                },
                 "jev-latest": {
                   "rates": {
                     "input": "0.042",
@@ -16221,7 +16299,7 @@
                 },
                 "jev-preview": {
                   "rates": {
-                    "input": "0.042",
+                    "input": "0.021",
                     "output": "0"
                   }
                 }
