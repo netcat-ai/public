@@ -207,6 +207,17 @@
                     }
                   ]
                 },
+                "claude-opus-5-6": {
+                  "rates": {
+                    "cacheRead": "0.2",
+                    "cacheWrite": "5",
+                    "cacheWriteDetails": {
+                      "1h": "8"
+                    },
+                    "input": "4",
+                    "output": "20"
+                  }
+                },
                 "claude-sonnet-4-6": {
                   "rates": {
                     "cacheRead": "0.3",
@@ -239,6 +250,17 @@
                     "input": "2",
                     "output": "10"
                   }
+                },
+                "claude-sonnet-5-6": {
+                  "rates": {
+                    "cacheRead": "0.1",
+                    "cacheWrite": "2.5",
+                    "cacheWriteDetails": {
+                      "1h": "4"
+                    },
+                    "input": "2",
+                    "output": "10"
+                  }
                 }
               }
             },
@@ -251,32 +273,6 @@
                     "output": "2.75",
                     "outputAudio": "12"
                   }
-                },
-                "amazon.nova-2-lite-v1:0": {
-                  "rates": {
-                    "cacheRead": "0.0825",
-                    "cacheWrite": "0",
-                    "input": "0.33",
-                    "output": "2.75"
-                  },
-                  "tiers": [
-                    {
-                      "rates": {
-                        "cacheRead": "0.04125",
-                        "input": "0.165",
-                        "output": "1.375"
-                      },
-                      "serviceTier": "flex"
-                    },
-                    {
-                      "rates": {
-                        "cacheRead": "0.144375",
-                        "input": "0.5775",
-                        "output": "4.8125"
-                      },
-                      "serviceTier": "priority"
-                    }
-                  ]
                 },
                 "amazon.nova-2-multimodal-embeddings-v1:0": {
                   "rates": {
@@ -314,7 +310,25 @@
                     "cacheWrite": "0",
                     "input": "0.8",
                     "output": "3.2"
-                  }
+                  },
+                  "tiers": [
+                    {
+                      "rates": {
+                        "cacheRead": "0.1",
+                        "input": "0.4",
+                        "output": "1.6"
+                      },
+                      "serviceTier": "flex"
+                    },
+                    {
+                      "rates": {
+                        "cacheRead": "0.35",
+                        "input": "1.4",
+                        "output": "5.6"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
                 },
                 "amazon.titan-embed-image-v1": {
                   "rates": {
@@ -342,39 +356,6 @@
                     "output": "55"
                   }
                 },
-                "anthropic.claude-fable-5-1": {
-                  "rates": {
-                    "cacheRead": "0.275",
-                    "cacheWrite": "13.75",
-                    "cacheWriteDetails": {
-                      "1h": "22"
-                    },
-                    "input": "11",
-                    "output": "55"
-                  }
-                },
-                "anthropic.claude-fable-5-2": {
-                  "rates": {
-                    "cacheRead": "0.22",
-                    "cacheWrite": "11",
-                    "cacheWriteDetails": {
-                      "1h": "17.6"
-                    },
-                    "input": "8.8",
-                    "output": "44"
-                  }
-                },
-                "anthropic.claude-haiku-4-5-20251001-v1:0": {
-                  "rates": {
-                    "cacheRead": "0.11",
-                    "cacheWrite": "1.375",
-                    "cacheWriteDetails": {
-                      "1h": "2.2"
-                    },
-                    "input": "1.1",
-                    "output": "5.5"
-                  }
-                },
                 "anthropic.claude-haiku-5-5": {
                   "rates": {
                     "cacheRead": "0.011",
@@ -399,28 +380,6 @@
                       }
                     }
                   ]
-                },
-                "anthropic.claude-opus-4-1-20250805-v1:0": {
-                  "rates": {
-                    "cacheRead": "1.5",
-                    "cacheWrite": "18.75",
-                    "cacheWriteDetails": {
-                      "1h": "30"
-                    },
-                    "input": "15",
-                    "output": "75"
-                  }
-                },
-                "anthropic.claude-opus-4-5-20251101-v1:0": {
-                  "rates": {
-                    "cacheRead": "0.55",
-                    "cacheWrite": "6.875",
-                    "cacheWriteDetails": {
-                      "1h": "11"
-                    },
-                    "input": "5.5",
-                    "output": "27.5"
-                  }
                 },
                 "anthropic.claude-opus-4-6-v1": {
                   "rates": {
@@ -475,17 +434,6 @@
                     },
                     "input": "4.4",
                     "output": "22"
-                  }
-                },
-                "anthropic.claude-sonnet-4-5-20250929-v1:0": {
-                  "rates": {
-                    "cacheRead": "0.33",
-                    "cacheWrite": "4.125",
-                    "cacheWriteDetails": {
-                      "1h": "6.6"
-                    },
-                    "input": "3.3",
-                    "output": "16.5"
                   }
                 },
                 "anthropic.claude-sonnet-4-6": {
@@ -757,12 +705,6 @@
                 "cohere.embed-v4:0": {
                   "rates": {
                     "input": "0.12"
-                  }
-                },
-                "deepseek.r1-v1:0": {
-                  "rates": {
-                    "input": "1.35",
-                    "output": "5.4"
                   }
                 },
                 "deepseek.v3-v1:0": {
@@ -1207,6 +1149,17 @@
                     "output": "20"
                   }
                 },
+                "global.anthropic.claude-opus-5-6": {
+                  "rates": {
+                    "cacheRead": "0.2",
+                    "cacheWrite": "5",
+                    "cacheWriteDetails": {
+                      "1h": "8"
+                    },
+                    "input": "4",
+                    "output": "20"
+                  }
+                },
                 "global.anthropic.claude-sonnet-4-5-20250929-v1:0": {
                   "rates": {
                     "cacheRead": "0.3",
@@ -1241,6 +1194,17 @@
                   }
                 },
                 "global.anthropic.claude-sonnet-5-5": {
+                  "rates": {
+                    "cacheRead": "0.1",
+                    "cacheWrite": "2.5",
+                    "cacheWriteDetails": {
+                      "1h": "4"
+                    },
+                    "input": "2",
+                    "output": "10"
+                  }
+                },
+                "global.anthropic.claude-sonnet-5-6": {
                   "rates": {
                     "cacheRead": "0.1",
                     "cacheWrite": "2.5",
@@ -1844,6 +1808,17 @@
                     "output": "11"
                   }
                 },
+                "in.anthropic.claude-sonnet-5-6": {
+                  "rates": {
+                    "cacheRead": "0.11",
+                    "cacheWrite": "2.75",
+                    "cacheWriteDetails": {
+                      "1h": "4.4"
+                    },
+                    "input": "2.2",
+                    "output": "11"
+                  }
+                },
                 "in.moonshotai.kimi-k3": {
                   "rates": {
                     "cacheRead": "0.33",
@@ -2086,18 +2061,6 @@
                     "output": "0.72"
                   }
                 },
-                "meta.llama4-maverick-17b-instruct-v1:0": {
-                  "rates": {
-                    "input": "0.24",
-                    "output": "0.97"
-                  }
-                },
-                "meta.llama4-scout-17b-instruct-v1:0": {
-                  "rates": {
-                    "input": "0.17",
-                    "output": "0.66"
-                  }
-                },
                 "minimax.minimax-m2": {
                   "rates": {
                     "input": "0.3",
@@ -2295,12 +2258,6 @@
                       "serviceTier": "priority"
                     }
                   ]
-                },
-                "mistral.pixtral-large-2502-v1:0": {
-                  "rates": {
-                    "input": "2",
-                    "output": "6"
-                  }
                 },
                 "mistral.voxtral-mini-3b-2507": {
                   "rates": {
@@ -3303,6 +3260,17 @@
                     "output": "22"
                   }
                 },
+                "us.anthropic.claude-opus-5-6": {
+                  "rates": {
+                    "cacheRead": "0.22",
+                    "cacheWrite": "5.5",
+                    "cacheWriteDetails": {
+                      "1h": "8.8"
+                    },
+                    "input": "4.4",
+                    "output": "22"
+                  }
+                },
                 "us.anthropic.claude-sonnet-4-5-20250929-v1:0": {
                   "rates": {
                     "cacheRead": "0.33",
@@ -3337,6 +3305,17 @@
                   }
                 },
                 "us.anthropic.claude-sonnet-5-5": {
+                  "rates": {
+                    "cacheRead": "0.11",
+                    "cacheWrite": "2.75",
+                    "cacheWriteDetails": {
+                      "1h": "4.4"
+                    },
+                    "input": "2.2",
+                    "output": "11"
+                  }
+                },
+                "us.anthropic.claude-sonnet-5-6": {
                   "rates": {
                     "cacheRead": "0.11",
                     "cacheWrite": "2.75",
@@ -3842,19 +3821,23 @@
                   "rates": {
                     "input": "0.15",
                     "output": "0.6"
-                  }
-                },
-                "writer.palmyra-x4-v1:0": {
-                  "rates": {
-                    "input": "2.5",
-                    "output": "10"
-                  }
-                },
-                "writer.palmyra-x5-v1:0": {
-                  "rates": {
-                    "input": "0.6",
-                    "output": "6"
-                  }
+                  },
+                  "tiers": [
+                    {
+                      "rates": {
+                        "input": "0.075",
+                        "output": "0.3"
+                      },
+                      "serviceTier": "flex"
+                    },
+                    {
+                      "rates": {
+                        "input": "0.2625",
+                        "output": "1.05"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
                 },
                 "xai.grok-4.3": {
                   "rates": {
@@ -4009,6 +3992,17 @@
                     "output": "40"
                   }
                 },
+                "claude-fable-5-2-fast": {
+                  "rates": {
+                    "cacheRead": "0.4",
+                    "cacheWrite": "20",
+                    "cacheWriteDetails": {
+                      "1h": "32"
+                    },
+                    "input": "16",
+                    "output": "80"
+                  }
+                },
                 "claude-haiku-4-5": {
                   "rates": {
                     "cacheRead": "0.1",
@@ -4065,21 +4059,7 @@
                     },
                     "input": "5",
                     "output": "25"
-                  },
-                  "tiers": [
-                    {
-                      "contextOver": 200000,
-                      "rates": {
-                        "cacheRead": "1",
-                        "cacheWrite": "12.5",
-                        "cacheWriteDetails": {
-                          "1h": "20"
-                        },
-                        "input": "10",
-                        "output": "37.5"
-                      }
-                    }
-                  ]
+                  }
                 },
                 "claude-opus-4-7": {
                   "rates": {
@@ -4101,21 +4081,7 @@
                     },
                     "input": "5",
                     "output": "25"
-                  },
-                  "tiers": [
-                    {
-                      "contextOver": 200000,
-                      "rates": {
-                        "cacheRead": "1",
-                        "cacheWrite": "12.5",
-                        "cacheWriteDetails": {
-                          "1h": "20"
-                        },
-                        "input": "10",
-                        "output": "37.5"
-                      }
-                    }
-                  ]
+                  }
                 },
                 "claude-opus-5": {
                   "rates": {
@@ -4129,6 +4095,28 @@
                   }
                 },
                 "claude-opus-5-5": {
+                  "rates": {
+                    "cacheRead": "0.2",
+                    "cacheWrite": "5",
+                    "cacheWriteDetails": {
+                      "1h": "8"
+                    },
+                    "input": "4",
+                    "output": "20"
+                  }
+                },
+                "claude-opus-5-5-fast": {
+                  "rates": {
+                    "cacheRead": "0.4",
+                    "cacheWrite": "10",
+                    "cacheWriteDetails": {
+                      "1h": "16"
+                    },
+                    "input": "8",
+                    "output": "40"
+                  }
+                },
+                "claude-opus-5-6": {
                   "rates": {
                     "cacheRead": "0.2",
                     "cacheWrite": "5",
@@ -4163,7 +4151,18 @@
                 },
                 "claude-sonnet-5-5": {
                   "rates": {
-                    "cacheRead": "0.2",
+                    "cacheRead": "0.1",
+                    "cacheWrite": "2.5",
+                    "cacheWriteDetails": {
+                      "1h": "4"
+                    },
+                    "input": "2",
+                    "output": "10"
+                  }
+                },
+                "claude-sonnet-5-6": {
+                  "rates": {
+                    "cacheRead": "0.1",
                     "cacheWrite": "2.5",
                     "cacheWriteDetails": {
                       "1h": "4"
@@ -5220,6 +5219,21 @@
                     "input": "5"
                   }
                 },
+                "gpt-live-1": {
+                  "rates": {
+                    "perAudioMinute": "0.05"
+                  }
+                },
+                "gpt-live-1.1": {
+                  "rates": {
+                    "perAudioMinute": "0.05"
+                  }
+                },
+                "gpt-live-1.2": {
+                  "rates": {
+                    "perAudioMinute": "0.05"
+                  }
+                },
                 "gpt-oss-120b": {
                   "rates": {
                     "input": "0.15",
@@ -5404,6 +5418,24 @@
                   "rates": {
                     "input": "0.14",
                     "output": "0"
+                  }
+                },
+                "muse-ember-1.1": {
+                  "rates": {
+                    "input": "0.07",
+                    "output": "0.35"
+                  }
+                },
+                "muse-spark-1.3": {
+                  "rates": {
+                    "input": "1.25",
+                    "output": "4.25"
+                  }
+                },
+                "muse-wonder-1.0": {
+                  "rates": {
+                    "input": "4",
+                    "output": "20"
                   }
                 },
                 "phi-4": {
@@ -5853,6 +5885,17 @@
                     "output": "20"
                   }
                 },
+                "claude-opus-5.6": {
+                  "rates": {
+                    "cacheRead": "0.2",
+                    "cacheWrite": "5",
+                    "cacheWriteDetails": {
+                      "1h": "8"
+                    },
+                    "input": "4",
+                    "output": "20"
+                  }
+                },
                 "claude-sonnet-4.6": {
                   "rates": {
                     "cacheRead": "0.3",
@@ -5886,6 +5929,17 @@
                     "output": "10"
                   }
                 },
+                "claude-sonnet-5.6": {
+                  "rates": {
+                    "cacheRead": "0.1",
+                    "cacheWrite": "2.5",
+                    "cacheWriteDetails": {
+                      "1h": "4"
+                    },
+                    "input": "2",
+                    "output": "10"
+                  }
+                },
                 "gemini-4-carbon": {
                   "rates": {
                     "cacheRead": "0.2",
@@ -5905,6 +5959,13 @@
                     "cacheRead": "0.15",
                     "input": "3",
                     "output": "15"
+                  }
+                },
+                "gemini-helium": {
+                  "rates": {
+                    "cacheRead": "0.075",
+                    "input": "1.5",
+                    "output": "7.5"
                   }
                 },
                 "gpt-5.3-codex": {
@@ -6151,25 +6212,11 @@
                     }
                   ]
                 },
-                "kimi-k3": {
-                  "rates": {
-                    "cacheRead": "0.3",
-                    "input": "3",
-                    "output": "15"
-                  }
-                },
                 "kimi-k3.1-pro": {
                   "rates": {
                     "cacheRead": "0.2",
                     "input": "2",
                     "output": "10"
-                  }
-                },
-                "mai-code-1.1-flash": {
-                  "rates": {
-                    "cacheRead": "0.02",
-                    "input": "0.2",
-                    "output": "1.2"
                   }
                 },
                 "mai-code-2": {
@@ -6209,6 +6256,13 @@
                     "cacheRead": "0.15",
                     "input": "0.2",
                     "output": "1.25"
+                  }
+                },
+                "Qwen/Qwen4-35B-A3B": {
+                  "rates": {
+                    "cacheRead": "0.003",
+                    "input": "0.06",
+                    "output": "0.36"
                   }
                 },
                 "deepseek-ai/DeepSeek-V3.1": {
@@ -6521,6 +6575,17 @@
                     "output": "20"
                   }
                 },
+                "system.ai.claude-opus-5-6": {
+                  "rates": {
+                    "cacheRead": "0.2",
+                    "cacheWrite": "5",
+                    "cacheWriteDetails": {
+                      "1h": "8"
+                    },
+                    "input": "4",
+                    "output": "20"
+                  }
+                },
                 "system.ai.claude-sonnet-4-5": {
                   "rates": {
                     "cacheRead": "0.3",
@@ -6555,6 +6620,17 @@
                   }
                 },
                 "system.ai.claude-sonnet-5-5": {
+                  "rates": {
+                    "cacheRead": "0.1",
+                    "cacheWrite": "2.5",
+                    "cacheWriteDetails": {
+                      "1h": "4"
+                    },
+                    "input": "2",
+                    "output": "10"
+                  }
+                },
+                "system.ai.claude-sonnet-5-6": {
                   "rates": {
                     "cacheRead": "0.1",
                     "cacheWrite": "2.5",
@@ -6614,6 +6690,20 @@
                     "cacheRead": "0.014",
                     "input": "0.6",
                     "output": "2.4"
+                  }
+                },
+                "system.ai.deepseek-v4-1-flash-1214": {
+                  "rates": {
+                    "cacheRead": "0.005",
+                    "input": "0.25",
+                    "output": "1"
+                  }
+                },
+                "system.ai.deepseek-v4-1-flash-1214-fast": {
+                  "rates": {
+                    "cacheRead": "0.01",
+                    "input": "0.5",
+                    "output": "2"
                   }
                 },
                 "system.ai.gemini-3-1-flash-lite": {
@@ -6769,6 +6859,7 @@
                   "rates": {
                     "cacheRead": "0.09375",
                     "input": "1.875",
+                    "inputAudio": "1.875",
                     "output": "9.375"
                   }
                 },
@@ -7268,6 +7359,44 @@
                     }
                   ]
                 },
+                "system.ai.gpt-6-3-astra": {
+                  "rates": {
+                    "cacheRead": "0.4",
+                    "cacheWrite": "10",
+                    "input": "8",
+                    "output": "40"
+                  },
+                  "tiers": [
+                    {
+                      "contextOver": 272000,
+                      "rates": {
+                        "cacheRead": "0.8",
+                        "cacheWrite": "20",
+                        "input": "16",
+                        "output": "60"
+                      }
+                    },
+                    {
+                      "rates": {
+                        "cacheRead": "0.8",
+                        "cacheWrite": "20",
+                        "input": "16",
+                        "output": "80"
+                      },
+                      "serviceTier": "priority"
+                    },
+                    {
+                      "contextOver": 272000,
+                      "rates": {
+                        "cacheRead": "1.6",
+                        "cacheWrite": "40",
+                        "input": "32",
+                        "output": "120"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
+                },
                 "system.ai.gpt-6-astra": {
                   "rates": {
                     "cacheRead": "1",
@@ -7568,12 +7697,6 @@
                 "Cloudflare/clef": {
                   "rates": {
                     "input": "0.192",
-                    "output": "0"
-                  }
-                },
-                "Cloudflare/clef-flash": {
-                  "rates": {
-                    "input": "0.0342",
                     "output": "0"
                   }
                 },
@@ -8446,20 +8569,6 @@
                     }
                   ]
                 },
-                "inclusionAI/Ling-3.0-flash": {
-                  "rates": {
-                    "cacheRead": "0.012",
-                    "input": "0.06",
-                    "output": "0.18"
-                  }
-                },
-                "inclusionAI/Ling-3.0-flash-VL": {
-                  "rates": {
-                    "cacheRead": "0.012",
-                    "input": "0.06",
-                    "output": "0.18"
-                  }
-                },
                 "inclusionAI/Ling-3.2-flash": {
                   "rates": {
                     "cacheRead": "0.06",
@@ -8571,6 +8680,13 @@
                       "serviceTier": "flex"
                     }
                   ]
+                },
+                "meta-models/Muse-Glimmer-1.5-30B": {
+                  "rates": {
+                    "cacheRead": "0.04",
+                    "input": "0.3",
+                    "output": "1.2"
+                  }
                 },
                 "meta-models/Muse-Glimmer-30B": {
                   "rates": {
@@ -8691,14 +8807,6 @@
                   "tiers": [
                     {
                       "rates": {
-                        "cacheRead": "0.152",
-                        "input": "1.52",
-                        "output": "7.6"
-                      },
-                      "serviceTier": "flex"
-                    },
-                    {
-                      "rates": {
                         "cacheRead": "0.285",
                         "input": "2.85",
                         "output": "14.25"
@@ -8707,35 +8815,9 @@
                     }
                   ]
                 },
-                "nace-ai/drex-max": {
-                  "rates": {
-                    "cacheRead": "0.06",
-                    "input": "0.06",
-                    "output": "0"
-                  }
-                },
-                "nace-ai/drex-max-finance": {
-                  "rates": {
-                    "cacheRead": "0.06",
-                    "input": "0.06",
-                    "output": "0"
-                  }
-                },
                 "nace-ai/drex-max-v2": {
                   "rates": {
                     "cacheRead": "0.06",
-                    "input": "0.06",
-                    "output": "0"
-                  }
-                },
-                "nace-ai/drex-v1.5": {
-                  "rates": {
-                    "input": "0.04",
-                    "output": "0"
-                  }
-                },
-                "nace-ai/drex-v2.0": {
-                  "rates": {
                     "input": "0.06",
                     "output": "0"
                   }
@@ -8852,6 +8934,11 @@
                   "rates": {
                     "input": "0.035",
                     "output": "0"
+                  }
+                },
+                "nvidia/Nemotron-3.5-Rerank-8B-BF16": {
+                  "rates": {
+                    "input": "0.05"
                   }
                 },
                 "nvidia/llama-nemotron-embed-vl-1b-v2": {
@@ -9202,7 +9289,17 @@
                     "cacheRead": "0.3",
                     "input": "3",
                     "output": "15"
-                  }
+                  },
+                  "tiers": [
+                    {
+                      "rates": {
+                        "cacheRead": "0.375",
+                        "input": "3.75",
+                        "output": "18.75"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
                 },
                 "accounts/fireworks/models/glm-5p3": {
                   "rates": {
@@ -9362,7 +9459,17 @@
                     "cacheRead": "0.05",
                     "input": "0.8",
                     "output": "3.1"
-                  }
+                  },
+                  "tiers": [
+                    {
+                      "rates": {
+                        "cacheRead": "0.075",
+                        "input": "1.2",
+                        "output": "4.65"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
                 },
                 "accounts/fireworks/models/muse-spark-open": {
                   "rates": {
@@ -9386,7 +9493,17 @@
                     "cacheRead": "0.12",
                     "input": "0.6",
                     "output": "2.4"
-                  }
+                  },
+                  "tiers": [
+                    {
+                      "rates": {
+                        "cacheRead": "0.15",
+                        "input": "0.75",
+                        "output": "3"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
                 },
                 "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b": {
                   "rates": {
@@ -9464,6 +9581,23 @@
                     "input": "0.042",
                     "output": "0"
                   }
+                },
+                "accounts/fireworks/models/ultramarine-1-flash": {
+                  "rates": {
+                    "cacheRead": "0.03",
+                    "input": "0.15",
+                    "output": "0.5"
+                  },
+                  "tiers": [
+                    {
+                      "rates": {
+                        "cacheRead": "0.0375",
+                        "input": "0.1875",
+                        "output": "0.625"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
                 },
                 "accounts/fireworks/models/ultramarine-1-flash-us": {
                   "rates": {
@@ -9667,6 +9801,13 @@
                     "cacheRead": "0.015",
                     "input": "0.075",
                     "output": "0.25"
+                  }
+                },
+                "accounts/fireworks/routers/glm-5p3-flash-ultrafast": {
+                  "rates": {
+                    "cacheRead": "0.075",
+                    "input": "0.375",
+                    "output": "1.25"
                   }
                 },
                 "accounts/fireworks/routers/glm-5p3-flash-us": {
@@ -9909,6 +10050,13 @@
                       "serviceTier": "priority"
                     }
                   ]
+                },
+                "accounts/fireworks/routers/minimax-m3p1-flash-spot": {
+                  "rates": {
+                    "cacheRead": "0.0075",
+                    "input": "0.075",
+                    "output": "0.3"
+                  }
                 },
                 "accounts/fireworks/routers/muse-spark-open-spot": {
                   "rates": {
@@ -10746,6 +10894,34 @@
                     }
                   ]
                 },
+                "gemini-helium": {
+                  "rates": {
+                    "cacheRead": "0.075",
+                    "input": "1.5",
+                    "inputAudio": "1.5",
+                    "output": "7.5"
+                  },
+                  "tiers": [
+                    {
+                      "rates": {
+                        "cacheRead": "0.0375",
+                        "input": "0.75",
+                        "inputAudio": "0.75",
+                        "output": "3.75"
+                      },
+                      "serviceTier": "flex"
+                    },
+                    {
+                      "rates": {
+                        "cacheRead": "0.135",
+                        "input": "2.7",
+                        "inputAudio": "2.7",
+                        "output": "13.5"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
+                },
                 "gemini-live-1": {
                   "rates": {
                     "cacheRead": "0.0375",
@@ -10970,17 +11146,6 @@
                     }
                   ]
                 },
-                "claude-opus-4-1@20250805": {
-                  "rates": {
-                    "cacheRead": "1.5",
-                    "cacheWrite": "18.75",
-                    "cacheWriteDetails": {
-                      "1h": "30"
-                    },
-                    "input": "15",
-                    "output": "75"
-                  }
-                },
                 "claude-opus-4-5@20251101": {
                   "rates": {
                     "cacheRead": "0.5",
@@ -11025,17 +11190,6 @@
                     "output": "25"
                   }
                 },
-                "claude-opus-4@20250514": {
-                  "rates": {
-                    "cacheRead": "1.5",
-                    "cacheWrite": "18.75",
-                    "cacheWriteDetails": {
-                      "1h": "30"
-                    },
-                    "input": "15",
-                    "output": "75"
-                  }
-                },
                 "claude-opus-5-5@default": {
                   "rates": {
                     "cacheRead": "0.2",
@@ -11046,6 +11200,31 @@
                     "input": "4",
                     "output": "20"
                   }
+                },
+                "claude-opus-5-6@default": {
+                  "rates": {
+                    "cacheRead": "0.2",
+                    "cacheWrite": "5",
+                    "cacheWriteDetails": {
+                      "1h": "8"
+                    },
+                    "input": "4",
+                    "output": "20"
+                  },
+                  "tiers": [
+                    {
+                      "rates": {
+                        "cacheRead": "0.4",
+                        "cacheWrite": "10",
+                        "cacheWriteDetails": {
+                          "1h": "16"
+                        },
+                        "input": "8",
+                        "output": "40"
+                      },
+                      "serviceTier": "fast"
+                    }
+                  ]
                 },
                 "claude-opus-5@default": {
                   "rates": {
@@ -11069,18 +11248,18 @@
                     "output": "15"
                   }
                 },
-                "claude-sonnet-4@20250514": {
+                "claude-sonnet-5-5@default": {
                   "rates": {
-                    "cacheRead": "0.3",
-                    "cacheWrite": "3.75",
+                    "cacheRead": "0.1",
+                    "cacheWrite": "2.5",
                     "cacheWriteDetails": {
-                      "1h": "6"
+                      "1h": "4"
                     },
-                    "input": "3",
-                    "output": "15"
+                    "input": "2",
+                    "output": "10"
                   }
                 },
-                "claude-sonnet-5-5@default": {
+                "claude-sonnet-5-6@default": {
                   "rates": {
                     "cacheRead": "0.1",
                     "cacheWrite": "2.5",
@@ -11398,6 +11577,7 @@
                   "rates": {
                     "cacheRead": "0.03",
                     "input": "0.3",
+                    "inputAudio": "0.3",
                     "output": "2.5"
                   },
                   "tiers": [
@@ -11610,6 +11790,12 @@
                     }
                   ]
                 },
+                "gemini-4-live-translate": {
+                  "rates": {
+                    "inputAudio": "3.5",
+                    "outputAudio": "21"
+                  }
+                },
                 "gemini-4-neon": {
                   "rates": {
                     "cacheRead": "0.15",
@@ -11624,6 +11810,20 @@
                         "input": "5.4",
                         "inputAudio": "5.4",
                         "output": "27"
+                      },
+                      "serviceTier": "priority"
+                    }
+                  ]
+                },
+                "gemini-decision-2": {
+                  "rates": {
+                    "input": "0.1",
+                    "output": "0"
+                  },
+                  "tiers": [
+                    {
+                      "rates": {
+                        "input": "0.18"
                       },
                       "serviceTier": "priority"
                     }
@@ -11706,6 +11906,7 @@
                   "rates": {
                     "cacheRead": "0.1",
                     "input": "1",
+                    "inputAudio": "1",
                     "output": "5"
                   }
                 },
@@ -11907,18 +12108,6 @@
                     "output": "0"
                   }
                 },
-                "llama-3.1-8b-instant": {
-                  "rates": {
-                    "input": "0.05",
-                    "output": "0.08"
-                  }
-                },
-                "llama-3.3-70b-versatile": {
-                  "rates": {
-                    "input": "0.59",
-                    "output": "0.79"
-                  }
-                },
                 "meta-llama/llama-prompt-guard-2-22m": {
                   "rates": {
                     "input": "0.03",
@@ -11974,9 +12163,9 @@
               "models": {
                 "Amazon-FMR/Ergo": {
                   "rates": {
-                    "cacheRead": "0.02574",
-                    "input": "0.78",
-                    "output": "2.34"
+                    "cacheRead": "0.03",
+                    "input": "0.878",
+                    "output": "2.668"
                   }
                 },
                 "BAAI/bge-base-en-v1.5": {
@@ -12089,6 +12278,13 @@
                     "output": "3"
                   }
                 },
+                "PrimeIntellect/INTELLECT-4": {
+                  "rates": {
+                    "cacheRead": "0.01",
+                    "input": "0.1",
+                    "output": "0.4"
+                  }
+                },
                 "Qwen/Qwen2.5-72B-Instruct": {
                   "rates": {
                     "input": "0.36",
@@ -12167,7 +12363,7 @@
                 },
                 "Qwen/Qwen3-Embedding-4B": {
                   "rates": {
-                    "input": "0.01",
+                    "input": "0.02",
                     "output": "0"
                   }
                 },
@@ -12238,9 +12434,9 @@
                 },
                 "Qwen/Qwen3.6-35B-A3B": {
                   "rates": {
-                    "cacheRead": "0.108",
-                    "input": "0.12",
-                    "output": "0.9"
+                    "cacheRead": "0.035",
+                    "input": "0.1",
+                    "output": "0.89"
                   }
                 },
                 "Qwen/Qwen3.8-2.4T-A95B": {
@@ -12255,13 +12451,6 @@
                     "cacheRead": "0.018",
                     "input": "0.04",
                     "output": "1.35"
-                  }
-                },
-                "Qwen/Qwen3.8-Flash-Next": {
-                  "rates": {
-                    "cacheRead": "0.03",
-                    "input": "0.15",
-                    "output": "0.5"
                   }
                 },
                 "Qwen/Qwen4-35B-A3B": {
@@ -12298,8 +12487,8 @@
                 },
                 "XiaomiMiMo/MiMo-V2.6-Flash-RL": {
                   "rates": {
-                    "cacheRead": "0.06",
-                    "input": "0.35",
+                    "cacheRead": "0.003",
+                    "input": "0.14",
                     "output": "0.28"
                   }
                 },
@@ -12402,8 +12591,8 @@
                 },
                 "dphn/Dolphin-Mistral-24B-Venice-Edition": {
                   "rates": {
-                    "input": "0.2",
-                    "output": "0.9"
+                    "input": "0.1",
+                    "output": "0.45"
                   }
                 },
                 "google/gemma-2-27b-it": {
@@ -12440,9 +12629,9 @@
                 },
                 "google/gemma-4-31B-it": {
                   "rates": {
-                    "cacheRead": "0.08",
-                    "input": "0.096",
-                    "output": "0.288"
+                    "cacheRead": "0.09",
+                    "input": "0.108",
+                    "output": "0.324"
                   }
                 },
                 "ibm-granite/granite-4.2-8b": {
@@ -12450,20 +12639,6 @@
                     "cacheRead": "0.015",
                     "input": "0.06",
                     "output": "0.15"
-                  }
-                },
-                "inclusionAI/Ling-3.0-flash": {
-                  "rates": {
-                    "cacheRead": "0.012",
-                    "input": "0.06",
-                    "output": "0.18"
-                  }
-                },
-                "inclusionAI/Ling-3.0-flash-VL": {
-                  "rates": {
-                    "cacheRead": "0.012",
-                    "input": "0.06",
-                    "output": "0.18"
                   }
                 },
                 "inclusionAI/LingSante-3.1-air-VL": {
@@ -12528,11 +12703,18 @@
                     "output": "0.18"
                   }
                 },
+                "meta-models/Muse-Glimmer-1.5-30B": {
+                  "rates": {
+                    "cacheRead": "0.04",
+                    "input": "0.3",
+                    "output": "1.2"
+                  }
+                },
                 "meta-models/Muse-Glimmer-30B": {
                   "rates": {
-                    "cacheRead": "0.02",
-                    "input": "0.13",
-                    "output": "0.9"
+                    "cacheRead": "0.04",
+                    "input": "0.3",
+                    "output": "1.2"
                   }
                 },
                 "meta-models/Muse-Spark-Open-816B-A42B": {
@@ -12553,6 +12735,20 @@
                     "cacheRead": "0.07",
                     "input": "0.7",
                     "output": "2.1"
+                  }
+                },
+                "mistralai/NemoChonk-Flash-422B-A24B-Preview": {
+                  "rates": {
+                    "cacheRead": "0.0125",
+                    "input": "0.105",
+                    "output": "0.3"
+                  }
+                },
+                "mistralai/NemoChonk-Nano-95B-A7B-Preview": {
+                  "rates": {
+                    "cacheRead": "0.00625",
+                    "input": "0.0525",
+                    "output": "0.15"
                   }
                 },
                 "moonshotai/Kimi-K2.5": {
@@ -12820,6 +13016,13 @@
                     "output": "0"
                   }
                 },
+                "codestral-embed-2505": {
+                  "rates": {
+                    "cacheRead": "0.015",
+                    "input": "0.15",
+                    "output": "0"
+                  }
+                },
                 "codestral-latest": {
                   "rates": {
                     "cacheRead": "0.03",
@@ -12969,12 +13172,22 @@
                     "perAudioMinute": "0.0035"
                   }
                 },
+                "voxtral-mini-transcribe-3-1": {
+                  "rates": {
+                    "perAudioMinute": "0.0035"
+                  }
+                },
                 "voxtral-mini-transcribe-realtime-2602": {
                   "rates": {
                     "perAudioMinute": "0.006"
                   }
                 },
                 "voxtral-mini-transcribe-realtime-3-0": {
+                  "rates": {
+                    "perAudioMinute": "0.008"
+                  }
+                },
+                "voxtral-mini-transcribe-realtime-3-1": {
                   "rates": {
                     "perAudioMinute": "0.008"
                   }
@@ -12996,6 +13209,11 @@
                   }
                 },
                 "voxtral-small-transcribe-3-0": {
+                  "rates": {
+                    "perAudioMinute": "0.004"
+                  }
+                },
+                "voxtral-small-transcribe-3-1": {
                   "rates": {
                     "perAudioMinute": "0.004"
                   }
@@ -13297,7 +13515,7 @@
                 "gpt-4o-mini-transcribe": {
                   "rates": {
                     "input": "1.25",
-                    "inputAudio": "1.25",
+                    "inputAudio": "3",
                     "output": "5",
                     "perAudioMinute": "0.003"
                   }
@@ -13311,7 +13529,7 @@
                 "gpt-4o-transcribe": {
                   "rates": {
                     "input": "2.5",
-                    "inputAudio": "2.5",
+                    "inputAudio": "6",
                     "output": "10",
                     "perAudioMinute": "0.006"
                   }
@@ -13319,7 +13537,7 @@
                 "gpt-4o-transcribe-diarize": {
                   "rates": {
                     "input": "2.5",
-                    "inputAudio": "2.5",
+                    "inputAudio": "6",
                     "output": "10",
                     "perAudioMinute": "0.006"
                   }
@@ -15040,6 +15258,11 @@
                     "perAudioMinute": "0.05"
                   }
                 },
+                "gpt-live-1.2": {
+                  "rates": {
+                    "perAudioMinute": "0.05"
+                  }
+                },
                 "gpt-live-transcribe": {
                   "rates": {
                     "perAudioMinute": "0.017"
@@ -16164,6 +16387,13 @@
                     "output": "0.96"
                   }
                 },
+                "deepseek-ai/DeepSeek-V4.1-Flash-1214-fast": {
+                  "rates": {
+                    "cacheRead": "0.0096",
+                    "input": "0.48",
+                    "output": "1.92"
+                  }
+                },
                 "deepseek-ai/DeepSeek-V4.1-Flash-1214-spot": {
                   "rates": {
                     "cacheRead": "0.0012",
@@ -16211,13 +16441,6 @@
                     "cacheRead": "0.02",
                     "input": "0.15",
                     "output": "0.5"
-                  }
-                },
-                "reflection/Beam-1.0-501B-A23B": {
-                  "rates": {
-                    "cacheRead": "0.04",
-                    "input": "0.4",
-                    "output": "1.2"
                   }
                 },
                 "ricursive-ai/Ripple-65B-Preview": {
