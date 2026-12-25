@@ -1,5 +1,9 @@
 name: Sync public gateway config
 on:
+  # Run the cutover once on merge. Later pushes cannot satisfy the before guard.
+  push:
+    branches: [main]
+    paths: [scripts/sync-catalog.sh]
   schedule:
     - cron: '15 9 * * *'
   workflow_dispatch:
@@ -11,7 +15,9 @@ concurrency: sync-public-catalog
 
 jobs:
   sync:
-    if: github.repository == 'netcat-ai/public' && github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'netcat-ai/public' && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'push' || github.event.before == '845d30b01ad07f91179ef1057fc6d954d0cd8320')
     environment: catalog-sync
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -33,9 +39,8 @@ jobs:
         run: |
           set -euo pipefail
           sudo tailscale set --accept-routes=false
-          exec 3<>"/dev/tcp/$CATALOG_HOST/15443"
-          printf 'refresh\n' >&3
-          cat <&3 > "$RUNNER_TEMP/snapshot.json"
+          test -n "$CATALOG_HOST"
+          tailscale ssh "catalog-sync@$CATALOG_HOST" refresh < scripts/sync-catalog.sh > "$RUNNER_TEMP/snapshot.json"
           test -s "$RUNNER_TEMP/snapshot.json"
           sha256sum "$RUNNER_TEMP/snapshot.json"
       - name: Verify snapshot and publish changes
